@@ -1,0 +1,24 @@
+---
+import { packs } from '../data/packs';
+---
+<section id="precios" class="border-b border-tinta">
+  <div class="hoja grid gap-8 py-16 lg:grid-cols-12 lg:py-24">
+    <div class="lg:col-span-4">
+      <h2 class="ancha text-titulo">Precios y plazos claros</h2>
+      <p class="mt-4 text-hormigon">Valores de referencia en dólares estadounidenses. Si tu obra necesita piezas a medida, las cotizamos aparte.</p>
+    </div>
+    <table class="w-full border-y border-tinta text-left max-sm:block lg:col-span-8">
+      <thead class="max-sm:sr-only"><tr class="dato border-b border-tinta text-hormigon">{['Pack', 'Inversión', 'Plazo', 'Entregables incluidos'].map((t) => <th scope="col" class="py-3.5 pr-6 font-normal">{t}</th>)}</tr></thead>
+      <tbody class="max-sm:block">
+        {packs.map((p) => (
+          <tr class="border-b border-linea last:border-0 max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-1 max-sm:py-5">
+            <th scope="row" class="text-item font-medium sm:py-6 sm:pr-6">{p.nombre}</th>
+            <td class="dato whitespace-nowrap tabular-nums sm:pr-6">{p.precio}</td>
+            <td class="dato whitespace-nowrap text-hormigon tabular-nums max-sm:order-1 sm:pr-6">{p.plazo}</td>
+            <td class="max-sm:col-span-2">{p.incluye}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,1167 @@
+{
+ "nombre": "Edificio Arrayán",
+ "ubicacion": "Montevideo, frente a plaza",
+ "pisos": 7,
+ "unidades": [
+  {
+   "id": "101",
+   "piso": 1,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, este y sur",
+   "estado": "Vendida",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     7.5,
+     0
+    ],
+    [
+     7.5,
+     13.6
+    ],
+    [
+     0,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "102",
+   "piso": 1,
+   "tipo": "1 dormitorio",
+   "dormitorios": 1,
+   "interior": 38.5,
+   "terraza": 11.2,
+   "orientacion": "Norte",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     7.5,
+     6.5
+    ],
+    [
+     14.5,
+     6.5
+    ],
+    [
+     14.5,
+     13.6
+    ],
+    [
+     7.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Living con cocina",
+     "m2": 19.3
+    },
+    {
+     "nombre": "Dormitorio",
+     "m2": 9.1
+    },
+    {
+     "nombre": "Baño",
+     "m2": 5.7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 10.5
+    }
+   ]
+  },
+  {
+   "id": "103",
+   "piso": 1,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, oeste y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     14.5,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     13.6
+    ],
+    [
+     14.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "201",
+   "piso": 2,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, este y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     7.5,
+     0
+    ],
+    [
+     7.5,
+     13.6
+    ],
+    [
+     0,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "202",
+   "piso": 2,
+   "tipo": "1 dormitorio",
+   "dormitorios": 1,
+   "interior": 38.5,
+   "terraza": 11.2,
+   "orientacion": "Norte",
+   "estado": "Reservada",
+   "poligono": [
+    [
+     7.5,
+     6.5
+    ],
+    [
+     14.5,
+     6.5
+    ],
+    [
+     14.5,
+     13.6
+    ],
+    [
+     7.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Living con cocina",
+     "m2": 19.3
+    },
+    {
+     "nombre": "Dormitorio",
+     "m2": 9.1
+    },
+    {
+     "nombre": "Baño",
+     "m2": 5.7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 10.5
+    }
+   ]
+  },
+  {
+   "id": "203",
+   "piso": 2,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, oeste y sur",
+   "estado": "Vendida",
+   "poligono": [
+    [
+     14.5,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     13.6
+    ],
+    [
+     14.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "301",
+   "piso": 3,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, este y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     7.5,
+     0
+    ],
+    [
+     7.5,
+     13.6
+    ],
+    [
+     0,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "302",
+   "piso": 3,
+   "tipo": "1 dormitorio",
+   "dormitorios": 1,
+   "interior": 38.5,
+   "terraza": 11.2,
+   "orientacion": "Norte",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     7.5,
+     6.5
+    ],
+    [
+     14.5,
+     6.5
+    ],
+    [
+     14.5,
+     13.6
+    ],
+    [
+     7.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Living con cocina",
+     "m2": 19.3
+    },
+    {
+     "nombre": "Dormitorio",
+     "m2": 9.1
+    },
+    {
+     "nombre": "Baño",
+     "m2": 5.7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 10.5
+    }
+   ]
+  },
+  {
+   "id": "303",
+   "piso": 3,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, oeste y sur",
+   "estado": "Reservada",
+   "poligono": [
+    [
+     14.5,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     13.6
+    ],
+    [
+     14.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "401",
+   "piso": 4,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, este y sur",
+   "estado": "Vendida",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     7.5,
+     0
+    ],
+    [
+     7.5,
+     13.6
+    ],
+    [
+     0,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "402",
+   "piso": 4,
+   "tipo": "1 dormitorio",
+   "dormitorios": 1,
+   "interior": 38.5,
+   "terraza": 11.2,
+   "orientacion": "Norte",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     7.5,
+     6.5
+    ],
+    [
+     14.5,
+     6.5
+    ],
+    [
+     14.5,
+     13.6
+    ],
+    [
+     7.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Living con cocina",
+     "m2": 19.3
+    },
+    {
+     "nombre": "Dormitorio",
+     "m2": 9.1
+    },
+    {
+     "nombre": "Baño",
+     "m2": 5.7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 10.5
+    }
+   ]
+  },
+  {
+   "id": "403",
+   "piso": 4,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, oeste y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     14.5,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     13.6
+    ],
+    [
+     14.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "501",
+   "piso": 5,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, este y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     7.5,
+     0
+    ],
+    [
+     7.5,
+     13.6
+    ],
+    [
+     0,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "502",
+   "piso": 5,
+   "tipo": "1 dormitorio",
+   "dormitorios": 1,
+   "interior": 38.5,
+   "terraza": 11.2,
+   "orientacion": "Norte",
+   "estado": "Reservada",
+   "poligono": [
+    [
+     7.5,
+     6.5
+    ],
+    [
+     14.5,
+     6.5
+    ],
+    [
+     14.5,
+     13.6
+    ],
+    [
+     7.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Living con cocina",
+     "m2": 19.3
+    },
+    {
+     "nombre": "Dormitorio",
+     "m2": 9.1
+    },
+    {
+     "nombre": "Baño",
+     "m2": 5.7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 10.5
+    }
+   ]
+  },
+  {
+   "id": "503",
+   "piso": 5,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, oeste y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     14.5,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     13.6
+    ],
+    [
+     14.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "601",
+   "piso": 6,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, este y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     7.5,
+     0
+    ],
+    [
+     7.5,
+     13.6
+    ],
+    [
+     0,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "602",
+   "piso": 6,
+   "tipo": "1 dormitorio",
+   "dormitorios": 1,
+   "interior": 38.5,
+   "terraza": 11.2,
+   "orientacion": "Norte",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     7.5,
+     6.5
+    ],
+    [
+     14.5,
+     6.5
+    ],
+    [
+     14.5,
+     13.6
+    ],
+    [
+     7.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Living con cocina",
+     "m2": 19.3
+    },
+    {
+     "nombre": "Dormitorio",
+     "m2": 9.1
+    },
+    {
+     "nombre": "Baño",
+     "m2": 5.7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 10.5
+    }
+   ]
+  },
+  {
+   "id": "603",
+   "piso": 6,
+   "tipo": "2 dormitorios",
+   "dormitorios": 2,
+   "interior": 90,
+   "terraza": 12,
+   "orientacion": "Norte, oeste y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     14.5,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     13.6
+    ],
+    [
+     14.5,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 23.9
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza",
+     "m2": 11.3
+    }
+   ]
+  },
+  {
+   "id": "701",
+   "piso": 7,
+   "tipo": "Penthouse, 2 dormitorios",
+   "dormitorios": 2,
+   "interior": 76.3,
+   "terraza": 50.6,
+   "orientacion": "Norte, este y sur",
+   "estado": "Disponible",
+   "poligono": [
+    [
+     0,
+     0
+    ],
+    [
+     7.5,
+     0
+    ],
+    [
+     7.5,
+     6.5
+    ],
+    [
+     11,
+     6.5
+    ],
+    [
+     11,
+     13.6
+    ],
+    [
+     0,
+     13.6
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 17.8
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 7.5
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza con parrillero",
+     "m2": 48.6
+    }
+   ]
+  },
+  {
+   "id": "702",
+   "piso": 7,
+   "tipo": "Penthouse, 2 dormitorios",
+   "dormitorios": 2,
+   "interior": 76.3,
+   "terraza": 50.6,
+   "orientacion": "Norte, oeste y sur",
+   "estado": "Reservada",
+   "poligono": [
+    [
+     14.5,
+     0
+    ],
+    [
+     22,
+     0
+    ],
+    [
+     22,
+     13.6
+    ],
+    [
+     11,
+     13.6
+    ],
+    [
+     11,
+     6.5
+    ],
+    [
+     14.5,
+     6.5
+    ]
+   ],
+   "ambientes": [
+    {
+     "nombre": "Dormitorio en suite",
+     "m2": 15.4
+    },
+    {
+     "nombre": "Baño en suite",
+     "m2": 3.4
+    },
+    {
+     "nombre": "Dormitorio 2",
+     "m2": 10.4
+    },
+    {
+     "nombre": "Baño",
+     "m2": 3.8
+    },
+    {
+     "nombre": "Living comedor",
+     "m2": 17.8
+    },
+    {
+     "nombre": "Cocina",
+     "m2": 7.5
+    },
+    {
+     "nombre": "Circulación",
+     "m2": 7
+    },
+    {
+     "nombre": "Terraza con parrillero",
+     "m2": 48.6
+    }
+   ]
+  }
+ ]
+}

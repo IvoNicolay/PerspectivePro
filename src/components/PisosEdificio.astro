@@ -1,0 +1,34 @@
+---
+// Pisos sobre la foto de la fachada. Las coordenadas salen del modelo (zonas.json).
+import zonas from '../data/zonas.json';
+import { pisos } from '../data/espacios';
+interface Props { enlaces?: boolean }
+const { enlaces = false } = Astro.props;
+const formatos = enlaces ? (['escritorio', 'celular'] as const) : (['escritorio'] as const);
+const contorno = (f: 'escritorio' | 'celular', n: number) => (zonas[f].pisos as Record<string, number[][]>)[String(n)];
+---
+{formatos.map((f) => (
+  <svg class:list={['pisos', f, { ambos: enlaces }]} viewBox={`0 0 ${zonas[f].ancho} ${zonas[f].alto}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {pisos.map(({ n, resumen }) => {
+      const pts = contorno(f, n), x = pts[2][0] + 18, y = (pts[2][1] + pts[3][1]) / 2;
+      const zona = <polygon data-piso={n} points={pts.join(' ')} />;
+      return enlaces ? (
+        <a href={`/modelo/?piso=${n}&entrar=1`} data-abrir-piso={n} tabindex="-1">
+          {zona}
+          <g class="etiqueta"><rect x={x} y={y - 27} width="404" height="54" /><text x={x + 18} y={y + 8}>Piso {n}: {resumen}</text></g>
+        </a>
+      ) : zona;
+    })}
+  </svg>
+))}
+<style>
+  .pisos { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ambos.celular { display: none; }
+  @media (max-aspect-ratio: 3/4) { .ambos.celular { display: block; } .ambos.escritorio { display: none; } .etiqueta { display: none; } }
+  polygon { fill: var(--color-sobre-acento); fill-opacity: 0; stroke: var(--color-sobre-acento); stroke-opacity: 0; stroke-width: 3; vector-effect: non-scaling-stroke; cursor: pointer; transition: fill-opacity 120ms ease-out, stroke-opacity 120ms ease-out; }
+  polygon:hover, polygon:global([data-marcado]) { fill-opacity: .5; stroke-opacity: 1; }
+  .etiqueta { opacity: 0; pointer-events: none; transition: opacity 120ms ease-out; }
+  a:hover .etiqueta { opacity: 1; }
+  .etiqueta rect { fill: var(--color-tinta); }
+  .etiqueta text { fill: var(--color-papel); font: 22px var(--font-mono); }
+</style>

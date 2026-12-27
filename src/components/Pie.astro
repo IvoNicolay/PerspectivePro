@@ -1,0 +1,19 @@
+---
+const { lamina } = Astro.props as { lamina: string };
+const celdas = [
+  ['Estudio', 'PerspectivePro, visualización arquitectónica', 'lg:col-span-4'],
+  ['Origen y alcance', 'Uruguay. Renders, video y plantas', 'lg:col-span-3'],
+  ['Aclaración técnica', 'Imágenes ilustrativas. Proyectos de demostración', 'lg:col-span-3'],
+  ['Lámina', lamina, 'lg:col-span-2'],
+];
+---
+<footer class="hoja py-10">
+  <dl class="grid divide-y divide-tinta border border-tinta lg:grid-cols-12 lg:divide-x lg:divide-y-0">
+    {celdas.map(([k, v, c], i) => (
+      <div class:list={['flex flex-col justify-between gap-4 p-4', c]}>
+        <dt class="dato text-hormigon">{k}</dt>
+        <dd class={i ? 'dato' : 'ancha text-item font-medium'}>{v}</dd>
+      </div>
+    ))}
+  </dl>
+</footer>

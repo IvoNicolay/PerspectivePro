@@ -1,0 +1,31 @@
+{
+  "name": "perspectivepro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tomas": "node herramientas/capturar.mjs",
+    "secuencia": "node herramientas/secuencia.mjs --formato=celular && node herramientas/secuencia.mjs --realista && node herramientas/secuencia.mjs --realista --tira && node herramientas/secuencia.mjs --formato=celular --tira",
+    "datos": "node herramientas/extraer-datos.mjs",
+    "videos": "node herramientas/viajes.mjs --fotos && node herramientas/viajes.mjs && node herramientas/secuencia.mjs --video --tramo=02-03,03-04 && node herramientas/paseos.mjs 01,02,04",
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "revisar": "node herramientas/revisar.mjs",
+    "probar": "node herramientas/probar.mjs && node herramientas/probar-recorrido.mjs && node herramientas/probar-espacios.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@google/genai": "^3.12.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^6.4.8",
+    "gsap": "^3.15.1",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "three": "0.170.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

@@ -1,0 +1,41 @@
+---
+import { Image } from 'astro:assets';
+import edificio from '../data/edificio.json';
+import u301 from '../../assets/lineas/unidad-301-4x3.png';
+import u302 from '../../assets/lineas/unidad-302-4x3.png';
+import u701 from '../../assets/lineas/unidad-701-4x3.png';
+import Encabezado from './Encabezado.astro';
+import Boton from './Boton.astro';
+const planos = { '302': u302, '301': u301, '701': u701 } as const;
+const m2 = (n: number) => n.toLocaleString('es-UY') + ' m²';
+const unidades = (['302', '301', '701'] as const).map((id) => ({ ...edificio.unidades.find((u) => u.id === id)!, plano: planos[id] }));
+---
+<section id="plantas" class="border-b border-tinta">
+  <div class="hoja py-16 lg:py-24">
+    <Encabezado titulo="Plantas amobladas" texto="Vista desde arriba del modelo, cortado a 1,20 m del piso. El frente norte queda abajo." />
+    <selector-unidades class="grid gap-8 lg:grid-cols-12">
+      <div role="tablist" aria-label="Unidades" class="self-start border-y border-tinta lg:col-span-4">
+        {unidades.map((u, i) => (
+          <button role="tab" type="button" id={`pes-${u.id}`} aria-controls={`uni-${u.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} class="block w-full cursor-pointer border-b border-linea px-4 py-4 text-left last:border-0 hover:bg-papel-2 aria-selected:bg-tinta aria-selected:text-papel">
+            <span class="text-item block font-medium">Unidad {u.id}</span><span class="dato">{u.tipo}</span>
+          </button>
+        ))}
+      </div>
+      {unidades.map((u, i) => (
+        <div role="tabpanel" id={`uni-${u.id}`} aria-labelledby={`pes-${u.id}`} hidden={i > 0} class="lg:col-span-8">
+          <div class="dato flex justify-between gap-4 border-y border-tinta py-2.5"><span>Unidad {u.id}, proyecto de demostración</span><span class="text-hormigon">Sin escala</span></div>
+          <Image src={u.plano} alt={`Planta amoblada de la unidad ${u.id}: ${u.ambientes.map((a) => a.nombre).join(', ')}`} widths={[480, 800, 1200, 1600]} sizes="(min-width:1024px) 60vw, 100vw" format="webp" quality={80} class="my-3 w-full border border-tinta" />
+          <div class="grid gap-x-8 sm:grid-cols-2">
+            {[[['Superficie interior, a ejes', m2(u.interior)], ['Terraza', m2(u.terraza)], ['Orientación', u.orientacion], ['Estado', u.estado]], u.ambientes.filter((a) => !a.nombre.startsWith('Terraza')).map((a) => [a.nombre, m2(a.m2)])].map((filas) => (
+              <dl class="dato">{filas.map(([k, v]) => <div class="flex justify-between gap-4 border-b border-linea py-2.5"><dt class="text-hormigon">{k}</dt><dd class="text-right">{v}</dd></div>)}</dl>
+            ))}
+          </div>
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-4"><Boton href={`/modelo/?unidad=${u.id}`} tono="borde">Ver la unidad</Boton><span class="dato text-hormigon">Imagen ilustrativa</span></div>
+        </div>
+      ))}
+    </selector-unidades>
+  </div>
+</section>
+<script>
+  import '../scripts/selector';
+</script>

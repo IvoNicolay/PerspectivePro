@@ -1,0 +1,59 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-500.css";
+@import "tailwindcss";
+
+/* Tokens de DESIGN.md. Se borran los de Tailwind para que no se cuele otro color, radio o sombra. */
+@theme {
+  --color-*: initial;
+  --radius-*: initial;
+  --shadow-*: initial;
+  --text-*: initial;
+  --color-papel: #EFEDE8;
+  --color-papel-2: #E5E2DB;
+  --color-tinta: #17191A;
+  --color-tinta-2: #232527;
+  --color-hormigon: #666561;
+  --color-linea: #C9C6BE;
+  --color-linea-osc: #3A3C3E;
+  --color-acento: #B5472F;
+  --color-sobre-acento: #FFFFFF;
+  --font-sans: "Archivo Variable", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --text-display: clamp(2rem, 1.4rem + 2.2vw, 3rem);
+  --text-display--line-height: 1.09;
+  --text-display--letter-spacing: -0.025em;
+  --text-titulo: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  --text-titulo--line-height: 1.18;
+  --text-titulo--letter-spacing: -0.02em;
+  --text-sub: 1.5rem;
+  --text-sub--line-height: 1.25;
+  --text-sub--letter-spacing: -0.4px;
+  --text-item: 1.125rem;
+  --text-item--line-height: 1.34;
+  --text-grande: 1.125rem;
+  --text-grande--line-height: 1.56;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5;
+  --text-dato: 0.875rem;
+  --text-dato--line-height: 1.43;
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  html.sin-scroll { overflow: hidden; scrollbar-gutter: stable; }
+  body { background: var(--color-papel); color: var(--color-tinta); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { text-wrap: balance; font-weight: 500; }
+  h1 { font-weight: 600; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
+  ::selection { background: var(--color-acento); color: var(--color-sobre-acento); }
+  a, button { transition: color 120ms ease-out, background-color 120ms ease-out, border-color 120ms ease-out; }
+  @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition: none !important; animation: none !important; } }
+}
+
+@layer components {
+  .hoja { width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: clamp(1.25rem, 3.4vw, 3rem); }
+  .ancha { font-stretch: 112.5%; }
+  .dato { font-family: var(--font-mono); font-size: var(--text-dato); line-height: 1.43; }
+}

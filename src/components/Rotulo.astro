@@ -1,0 +1,13 @@
+---
+// Rótulo tipo cajetín, oscuro o claro.
+interface Props { celdas: [string, string][]; oscuro?: boolean }
+const { celdas, oscuro } = Astro.props;
+---
+<dl class:list={['grid grid-cols-2 lg:grid-cols-4', oscuro ? 'border-linea-osc bg-tinta text-papel' : 'border-linea']}>
+  {celdas.map(([k, v]) => (
+    <div class:list={['border-t py-3 pr-4', oscuro ? 'border-linea-osc' : 'border-linea']}>
+      <dt class:list={['dato', oscuro ? 'text-linea' : 'text-hormigon']}>{k}</dt>
+      <dd class="text-item mt-0.5 font-medium">{v}</dd>
+    </div>
+  ))}
+</dl>

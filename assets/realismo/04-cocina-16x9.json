@@ -1,0 +1,18 @@
+{
+  "modelo": "Gemini, generada a mano en la web",
+  "prompt": "Conservá exactamente cámara, encuadre, cantidad de niveles, aberturas, balcones, muros y posición de muebles. Mejorá solo materiales, luz natural, vegetación, vidrio y textura. No agregues texto, carteles, logos ni personas identificables.",
+  "referencia": null,
+  "fecha": "2026-12-23T23:37:32.953Z",
+  "base": "assets/base/04-cocina-16x9.png",
+  "crudo": "assets/crudos/04-cocina-16x9-20261223233732.jpeg",
+  "tamano": [
+    2688,
+    1512
+  ],
+  "desvio": {
+    "bloques": 42,
+    "reconocidos": 98,
+    "mediana": 0,
+    "p90": 0
+  }
+}

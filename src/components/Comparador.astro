@@ -1,0 +1,49 @@
+---
+import { getImage } from 'astro:assets';
+import lineas from '../../assets/lineas/01-fachada-16x9.png';
+import arcilla from '../../assets/arcilla/01-fachada-16x9.png';
+import render from '../../assets/realismo/01-fachada-16x9.png';
+import Encabezado from './Encabezado.astro';
+const NOMBRE_FINAL = 'Render';
+const capas = await Promise.all([
+  { id: 'render', src: render, alt: 'Fachada del Edificio Arrayán, render con materiales, luz natural y vegetación' },
+  { id: 'arcilla', src: arcilla, alt: 'La misma vista en volumen gris, sin materiales' },
+  { id: 'lineas', src: lineas, alt: 'La misma vista dibujada en líneas' },
+].map(async (c) => ({ ...c, img: await getImage({ src: c.src, widths: [640, 1000, 1400, 1920], sizes: '(min-width:1440px) 1344px, 100vw', format: 'webp', quality: 78 }) })));
+const pasos = [['0', 'Líneas'], ['50', 'Los tres'], ['100', NOMBRE_FINAL]];
+---
+<section id="comparador" class="border-b border-tinta">
+  <div class="hoja py-16 lg:py-20">
+    <Encabezado titulo="La forma sale de tus planos. Nosotros sumamos luz, materiales y vida." texto="Es la misma cámara sobre el mismo modelo, en tres estados. Deslizá y controlá que cada ventana quede en su lugar." />
+    <comparador-obra class="block" style="--v:50">
+      <div role="group" aria-label="Estado de la imagen" class="mb-4 grid grid-cols-3 border border-tinta sm:inline-grid">
+        {pasos.map(([v, t], i) => <button type="button" data-paso={v} aria-pressed={v === '50' ? 'true' : 'false'} class:list={['dato min-h-12 cursor-pointer px-2 py-2 hover:bg-papel-2 aria-pressed:bg-tinta aria-pressed:text-papel sm:px-5', i && 'border-l border-tinta']}>{t}</button>)}
+      </div>
+      <div class="marco relative aspect-[4/3] overflow-hidden border border-tinta sm:aspect-[16/9]">
+        {capas.map(({ id, alt, img }) => <img class={`capa ${id}`} src={img.src} srcset={img.srcSet.attribute} sizes={img.attributes.sizes} width="1920" height="1080" alt={alt} loading="lazy" decoding="async" />)}
+        <span class="corte uno" aria-hidden="true"></span>
+        <span class="corte dos" aria-hidden="true"></span>
+        <span class="nombre dato" style="left:12px" aria-hidden="true">Líneas</span>
+        <span class="nombre dato" style="left:calc(var(--a) + 12px)" aria-hidden="true">Volumen</span>
+        <span class="nombre dato" style="left:calc(var(--b) + 12px)" aria-hidden="true">{NOMBRE_FINAL}</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Pasar de líneas a volumen y a render" />
+      </div>
+      <p class="dato flex flex-wrap justify-between gap-x-6 gap-y-1 border-x border-b border-tinta px-4 py-3"><span>Edificio Arrayán, proyecto de demostración</span><span class="text-hormigon">Imagen ilustrativa</span></p>
+    </comparador-obra>
+  </div>
+</section>
+<style>
+  /* Dos cortes: a = líneas | volumen, b = volumen | render. En 0 se ve solo líneas; en 100, solo render. */
+  comparador-obra { --a: clamp(0%, 100% - var(--v) * 1.36%, 100%); --b: clamp(0%, 136% - var(--v) * 1.36%, 100%); }
+  .capa { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .arcilla { clip-path: inset(0 calc(100% - var(--b)) 0 0); }
+  .lineas { clip-path: inset(0 calc(100% - var(--a)) 0 0); }
+  .nombre { position: absolute; top: 12px; padding: 4px 10px; background: var(--color-papel); border: 1px solid var(--color-tinta); pointer-events: none; }
+  .corte { position: absolute; inset-block: 0; width: 3px; margin-left: -1.5px; background: var(--color-acento); pointer-events: none; }
+  .uno { left: var(--a); } .dos { left: var(--b); }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .marco:has(input:focus-visible) { outline: 2px solid var(--color-acento); outline-offset: 3px; }
+</style>
+<script>
+  import '../scripts/comparador';
+</script>

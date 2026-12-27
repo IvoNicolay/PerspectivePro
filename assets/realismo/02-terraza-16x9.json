@@ -1,0 +1,18 @@
+{
+  "modelo": "Gemini, generada a mano en la web",
+  "prompt": "Conservá exactamente cámara, encuadre, cantidad de niveles, aberturas, balcones, muros y posición de muebles. Mejorá solo materiales, luz natural, vegetación, vidrio y textura. No agregues texto, carteles, logos ni personas identificables.",
+  "referencia": null,
+  "fecha": "2026-12-23T23:23:38.976Z",
+  "base": "assets/base/02-terraza-16x9.png",
+  "crudo": "assets/crudos/02-terraza-16x9-20261223232338.jpeg",
+  "tamano": [
+    2688,
+    1512
+  ],
+  "desvio": {
+    "bloques": 170,
+    "reconocidos": 99,
+    "mediana": 0,
+    "p90": 0
+  }
+}

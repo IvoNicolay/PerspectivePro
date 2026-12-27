@@ -1,0 +1,22 @@
+---
+import Encabezado from './Encabezado.astro';
+import Vista from './Vista.astro';
+import Boton from './Boton.astro';
+import terraza from '../../assets/realismo/02-terraza-16x9.png';
+import esquina from '../imagenes/esquina-cordon.png';
+import casas from '../imagenes/casas-carrasco.png';
+import edificio from '../data/edificio.json';
+---
+<section id="proyectos" class="border-b border-tinta">
+  <div class="hoja py-16 lg:py-24">
+    <Encabezado titulo="Proyectos de demostración" texto="Arrayán es un edificio ficticio, modelado completo para mostrar cómo trabajamos. Los otros dos son ilustraciones de estilo." />
+    <div class="grid items-start gap-x-8 gap-y-14 lg:grid-cols-12">
+      <div class="lg:col-span-12">
+        <Vista imagen={terraza} href="/proyectos/arrayan" titulo={edificio.nombre} detalle={`${edificio.unidades.length} unidades, planta baja y ${edificio.pisos} pisos. Terrazas del frente norte`} alt="Terrazas del Edificio Arrayán con parasoles de madera, barandas de vidrio e interiores a la vista" sizes="(min-width:1440px) 1344px, 100vw" />
+        <Boton href="/proyectos/arrayan" tono="borde" class="mt-5">Ver el proyecto</Boton>
+      </div>
+      <Vista class="lg:col-span-5" imagen={esquina} proporcion="aspect-square" titulo="Esquina en Cordón" detalle="Ilustración. Ladrillo y hormigón" alt="Ilustración de un edificio en esquina, de ladrillo y hormigón" sizes="(min-width:1024px) 40vw, 100vw" />
+      <Vista class="lg:col-span-7 lg:mt-24" imagen={casas} titulo="Casas en Carrasco" detalle="Ilustración. Patio interior al anochecer" alt="Ilustración de casas bajas entre pinos, iluminadas al anochecer" />
+    </div>
+  </div>
+</section>

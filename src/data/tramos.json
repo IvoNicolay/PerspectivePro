@@ -1,0 +1,10 @@
+{
+  "medidas": { "escritorio": [1600, 900], "celular": [720, 1280] },
+  "tramos": [
+    { "id": "01-02", "desde": 0.05, "hasta": 0.24, "escritorio": { "tipo": "secuencia", "cuadros": 60, "tira": 120 }, "celular": { "tipo": "secuencia", "cuadros": 36, "tira": 72 } },
+    { "id": "02-03", "desde": 0.28, "hasta": 0.45, "escritorio": { "tipo": "secuencia", "cuadros": 60, "tira": 120 }, "celular": { "tipo": "secuencia", "cuadros": 36, "tira": 72 } },
+    { "id": "03-04", "desde": 0.49, "hasta": 0.62, "escritorio": { "tipo": "secuencia", "cuadros": 60, "tira": 120 }, "celular": { "tipo": "secuencia", "cuadros": 36, "tira": 72 } },
+    { "id": "04-05", "desde": 0.66, "hasta": 0.80, "escritorio": { "tipo": "cortina", "tira": 120 }, "celular": { "tipo": "cortina" } },
+    { "id": "05-06", "desde": 0.84, "hasta": 0.94, "escritorio": { "tipo": "secuencia", "cuadros": 60, "tira": 120 }, "celular": { "tipo": "secuencia", "cuadros": 36, "tira": 72 } }
+  ]
+}

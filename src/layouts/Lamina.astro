@@ -1,0 +1,24 @@
+---
+import '../styles/global.css';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+interface Props { titulo: string; descripcion: string; lamina: string }
+const { titulo, descripcion, lamina } = Astro.props;
+---
+<!doctype html>
+<html lang="es-UY">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/icono.svg" />
+  </head>
+  <body>
+    <a href="#contenido" class="dato sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-tinta focus:px-5 focus:py-3 focus:text-papel">Ir al contenido</a>
+    <Cabecera />
+    <main id="contenido"><slot /></main>
+    <Pie lamina={lamina} />
+  </body>
+</html>

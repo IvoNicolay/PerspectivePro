@@ -1,0 +1,9 @@
+---
+interface Props { titulo: string; texto?: string }
+const { titulo, texto } = Astro.props;
+---
+<div class="mb-10 grid items-end gap-x-8 gap-y-4 border-b border-tinta pb-6 lg:mb-12 lg:grid-cols-12">
+  <h2 class="ancha text-titulo lg:col-span-6">{titulo}</h2>
+  {texto && <p class="max-w-[65ch] text-hormigon lg:col-span-6">{texto}</p>}
+  <slot />
+</div>

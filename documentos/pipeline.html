@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>PerspectivePro: flujo de producción, versión 2</title>
+<style>
+@font-face{font-family:Archivo;src:url(../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2);font-weight:100 900;font-stretch:62% 125%}
+@font-face{font-family:Plex;src:url(../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2)}
+@page{size:A4;margin:17mm 18mm 18mm}
+*{box-sizing:border-box}
+body{margin:0;font:400 10pt/1.48 Archivo,sans-serif;color:#17191A}
+h1{font-size:25pt;line-height:1.1;font-weight:600;font-stretch:118%;margin:0 0 3mm;letter-spacing:-.01em}
+h2{font-size:16pt;line-height:1.2;font-weight:600;font-stretch:115%;margin:9mm 0 2.5mm;padding-top:3mm;border-top:1px solid #17191A;break-after:avoid}
+h3{font-size:12pt;font-weight:600;font-stretch:110%;margin:6mm 0 1.5mm;break-after:avoid}
+h4{font-size:10pt;font-weight:600;margin:4mm 0 1mm;break-after:avoid}
+p{margin:0 0 2.4mm;orphans:3;widows:3}
+ul,ol{margin:0 0 2.6mm;padding-left:5.5mm}li{margin:0 0 1.1mm;break-inside:avoid}
+a{color:#17191A;text-decoration-color:#B5472F}
+code{font:8.6pt Plex,monospace;background:#EFEDE8;padding:.2mm .9mm;overflow-wrap:anywhere}
+pre{font:8.3pt/1.5 Plex,monospace;background:#EFEDE8;border-left:2px solid #17191A;margin:0 0 3mm;padding:2.4mm 3.2mm;white-space:pre-wrap;break-inside:avoid}
+blockquote{margin:0 0 3mm;padding:1mm 0 1mm 4mm;border-left:2px solid #B5472F;break-inside:avoid}
+table{width:100%;border-collapse:collapse;margin:1mm 0 4mm;font-size:9pt;line-height:1.4}
+th{font-weight:500;text-align:left;color:#666561;border-bottom:1px solid #17191A;padding:1.3mm 2.5mm 1.3mm 0;vertical-align:bottom}
+td{border-bottom:1px solid #C9C6BE;padding:1.5mm 2.5mm 1.5mm 0;vertical-align:top}tr{break-inside:avoid}thead{display:table-header-group}
+.dato{font:8.6pt/1.5 Plex,monospace;color:#666561}
+.e{font:8pt Plex,monospace;border:1px solid #17191A;padding:.3mm 1.6mm;margin-left:2mm;vertical-align:middle;white-space:nowrap;font-stretch:100%}
+.e.si{background:#17191A;color:#EFEDE8}.e.no{border-color:#B5472F;color:#9C3A25}
+.alto{border:1px solid #B5472F;padding:2.6mm 3.6mm;margin:0 0 3.5mm;break-inside:avoid}.alto p:last-child{margin:0}
+figure{margin:3mm 0 4mm;break-inside:avoid}figure img{width:100%;display:block}figcaption{font-size:8.8pt;color:#666561;margin-top:1.5mm}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);font:8pt Plex,monospace;margin-top:1mm;gap:2mm}
+.flujo td:first-child{width:7mm;font:10pt Plex,monospace}.flujo td:nth-child(2){width:41mm;font-weight:600}.flujo td:last-child{width:52mm}
+.corta td:first-child{width:38mm;font-weight:500}
+.ancha td:first-child{width:64mm}
+.lista{list-style:none;padding:0}.lista li{padding-left:6mm;position:relative}.lista li:before{content:"";position:absolute;left:0;top:.9mm;width:3mm;height:3mm;border:1px solid #17191A}
+</style></head><body>
+
+<h1>PerspectivePro: flujo de producción</h1>
+<p class="dato">Versión 2, 24 de diciembre de 2026. Reemplaza al borrador del 23 de diciembre.</p>
+<p>Este documento dice cómo convertir los planos de un edificio en tres entregables: fotos realistas, videos y un modelo web para recorrerlo. Sale de lo que funcionó en el prototipo Arrayán, un edificio ficticio de 20 unidades. Se sigue en orden, y ninguna etapa empieza sin el control de la anterior.</p>
+<p><b>La regla que ordena todo: la IA pinta, no diseña.</b> Niveles, aberturas, proporciones y muros salen siempre del modelo 3D. Gemini pone materiales y luz. Kling pone movimiento. Lo que cambie la forma se descarta, no se retoca.</p>
+
+<h2>El flujo en una página</h2>
+<table class="flujo"><thead><tr><th></th><th>Etapa</th><th>Qué produce</th><th>Avanza si</th></tr></thead><tbody>
+<tr><td>1</td><td>Recepción de datos</td><td>Carpeta con planos, materiales, brief y permisos</td><td>Están los siete datos imprescindibles</td></tr>
+<tr><td>2</td><td>Ficha y lista de tomas</td><td>Medidas con su origen, dudas y tomas por tipología</td><td>La constructora respondió las dudas</td></tr>
+<tr><td>3</td><td>Modelo 3D</td><td>Edificio a escala, en una página web</td><td>Una persona lo midió contra el plano y firmó</td></tr>
+<tr><td>4</td><td>Tomas base y datos</td><td>Encuadres, recorrido provisorio, unidades y zonas</td><td>El cliente aprobó encuadres y recorrido</td></tr>
+<tr><td>5</td><td>Fotos realistas</td><td>Una foto aprobada por toma</td><td>Pasa la medición y la revisión a ojo</td></tr>
+<tr><td>6</td><td>Movimiento</td><td>Viajes de cámara y video de cada espacio</td><td>Cada cuadro revisado coincide con el modelo</td></tr>
+<tr><td>7</td><td>Modelo web</td><td>Recorrido por scroll y explorador de espacios</td><td>Todas las pruebas dan BIEN</td></tr>
+<tr><td>8</td><td>Control y entrega</td><td>Fotos, videos, web y acta</td><td>El checklist está firmado</td></tr>
+</tbody></table>
+<p>Las etapas 1 a 4 no gastan créditos. Cambiar una cámara en la 4 es gratis; después de la 5 obliga a rehacer fotos y videos.</p>
+
+<h3>Qué está probado y qué no</h3>
+<table class="corta"><tbody>
+<tr><td><span class="e si" style="margin:0">Probada</span></td><td>Etapas 4 y 7. Se hicieron completas con Arrayán. Falta repetirlas con otro edificio.</td></tr>
+<tr><td><span class="e" style="margin:0">Probada en parte</span></td><td>Etapa 3: el modelo ya existía cuando empezó el prototipo, así que no hay registro de cómo se hizo ni de cuánto llevó. Etapa 5: las fotos se generaron a mano en la web de Gemini, solo horizontales. Etapa 6: los viajes están completos; de Kling hay dos borradores en 480p y ningún video final en 1080p.</td></tr>
+<tr><td><span class="e no" style="margin:0">Sin probar</span></td><td>Etapas 1, 2 y 8 con un cliente real, planos en DXF o IFC, Blender, y el video comercial montado.</td></tr>
+</tbody></table>
+
+<h2>Cómo arrancar un proyecto con este documento</h2>
+<ol>
+<li>Copiá la carpeta <code>perspectivepro</code> con otro nombre, sin <code>node_modules</code>, <code>dist</code>, <code>capturas</code>, <code>.git</code> ni <code>.env</code>. En la copia, vaciá <code>assets</code>, <code>public/recorrido</code> y <code>public/espacios</code>, para que no se mezclen fotos de Arrayán. La carpeta original queda como referencia y no se toca. Usá una carpeta que OneDrive no sincronice: el proyecto genera cientos de archivos.</li>
+<li>Prepará la máquina. Hace falta Node 22.</li>
+</ol>
+<pre>npm install
+npx playwright install chromium
+winget install Gyan.FFmpeg
+claude mcp list        # tiene que aparecer higgsfield, ya declarado en .mcp.json</pre>
+<ol start="3">
+<li>En una terminal, abrí <code>claude</code>, escribí <code>/mcp</code>, elegí <code>higgsfield</code> e iniciá sesión. Si usás VS Code, reiniciá la sesión: sin eso no toma la conexión.</li>
+<li>Guardá los archivos de la constructora en <code>contexto/planos/</code>. Esos originales no se editan nunca. En el <code>CLAUDE.md</code> de la copia, cambiá la regla de <code>contexto/</code>: los planos no se tocan y el modelo se edita solo en la etapa 3.</li>
+<li>Pegá este pedido en Claude Code:</li>
+</ol>
+<blockquote>Leé completos borradorpipeline.pdf, CLAUDE.md y DESIGN.md. Vamos a producir un edificio nuevo siguiendo ese flujo al pie de la letra. Los datos de la constructora están en contexto/planos/. Empezá por la etapa 1 y decime qué falta. No pases de etapa sin mostrarme el control y tener mi sí. Antes de cada generación con costo, mostrame modelo, cantidad y créditos. Si algo del documento no se puede cumplir, frená y avisame.</blockquote>
+
+<h2>Qué entregamos</h2>
+<p>El modelo web se aprobó con estas reglas después de probar otras. Son la especificación del producto.</p>
+<table class="corta"><thead><tr><th>Parte</th><th>Cómo funciona</th></tr></thead><tbody>
+<tr><td>Recorrido por scroll</td><td>Seis paradas: fachada, terraza, living, cocina, corte y planta. El scroll mueve la cámara con una inercia corta, y al subir vuelve por el mismo camino.</td></tr>
+<tr><td>Sin cámara libre</td><td>El visitante elige qué ver, no maneja la cámara. El modelo 3D sin foto se ve pobre de cerca.</td></tr>
+<tr><td>Foto fija por espacio</td><td>Cada viaje termina siempre en la foto realista, en su mejor calidad.</td></tr>
+<tr><td>Botón "Ver video"</td><td>Un movimiento de cámara corto dentro de ese espacio. Arranca solo si se pide.</td></tr>
+<tr><td>Pisos cliqueables</td><td>Al pasar el mouse, el piso se resalta en blanco y dice cuántas unidades quedan. Con un clic, el edificio se abre hasta el corte de ese piso.</td></tr>
+<tr><td>Del corte a la unidad</td><td>Al elegir una unidad, la cámara baja directo a su living.</td></tr>
+<tr><td>Datos por unidad</td><td>Dormitorios, metros, orientación y estado. Se extraen del modelo, no se escriben a mano.</td></tr>
+<tr><td>Celular</td><td>Recorrido vertical propio. Al tocar un piso se pasa a la página de espacios y el viaje ocurre ahí.</td></tr>
+</tbody></table>
+<p>También se entregan las fotos sueltas y el video en formato horizontal, vertical y cuadrado, según el pack.</p>
+
+<h2>Las ocho etapas</h2>
+
+<h3>1. Recepción de datos <span class="e no">Sin probar</span></h3>
+<p class="dato">Plan de negocio: 1 día</p>
+<ul>
+<li><b>Entra:</b> archivos de la constructora y brief.</li>
+<li><b>Qué se hace:</b> se firma la confidencialidad, se completa el brief y se guardan los originales en <code>contexto/planos/</code>.</li>
+<li><b>Avanza si:</b> están los siete datos imprescindibles y el brief está firmado.</li>
+</ul>
+<h4>Imprescindibles</h4>
+<table><thead><tr><th>Dato</th><th>Cómo lo pedimos</th><th>Para qué se usa</th><th>Etapas</th></tr></thead><tbody>
+<tr><td>Plantas de todos los niveles</td><td>DXF o IFC, más PDF acotado</td><td>Muros, aberturas, ambientes y superficies</td><td>2, 3, 8</td></tr>
+<tr><td>Cortes</td><td>DXF o IFC, más PDF</td><td>Altura de entrepiso, losas, escaleras</td><td>2, 3, 8</td></tr>
+<tr><td>Fachadas</td><td>DXF o IFC, más PDF</td><td>Aberturas, balcones y barandas</td><td>2, 3, 8</td></tr>
+<tr><td>Implantación y ubicación</td><td>Plano con norte y retiros, dirección o padrón</td><td>Orientación, sol, linderos, vereda</td><td>2, 3, 4</td></tr>
+<tr><td>Memoria de materiales</td><td>PDF o planilla: fachada, pisos, carpinterías, barandas</td><td>Materiales del modelo y texto de los pedidos de imagen</td><td>2, 3, 5, 8</td></tr>
+<tr><td>Brief de 12 campos firmado</td><td>Formulario nuestro</td><td>Encuadres, ambientación, formatos, fecha</td><td>Todas</td></tr>
+<tr><td>Permiso de uso y confidencialidad</td><td>Acuerdo firmado antes de recibir archivos</td><td>Qué se puede subir a servicios externos</td><td>1, 2, 5, 6</td></tr>
+</tbody></table>
+<p>Los 12 campos del brief: uso, público objetivo, momento del día, estación, nivel de ocupación, paleta, referencias, entregables, formatos, idiomas, fecha límite y quién aprueba.</p>
+<h4>Recomendados</h4>
+<table><thead><tr><th>Dato</th><th>Para qué se usa</th><th>Si falta</th></tr></thead><tbody>
+<tr><td>Modelo existente (RVT, SKP o IFC)</td><td>Evita modelar desde cero</td><td>Se modela desde los planos</td></tr>
+<tr><td>Planilla de unidades</td><td>Superficies, tipologías y estado de venta</td><td>Se calcula del plano y el cliente la valida. El estado lo da siempre el cliente</td></tr>
+<tr><td>Fotos del terreno y linderos</td><td>Entorno en vistas exteriores</td><td>Linderos como volúmenes neutros</td></tr>
+<tr><td>Plano de paisajismo</td><td>Especies y ubicación del verde</td><td>Vegetación de la zona, marcada como ambientación</td></tr>
+<tr><td>Equipamiento y mobiliario</td><td>Interiores y plantas amobladas</td><td>Biblioteca propia, marcada como ambientación</td></tr>
+<tr><td>Imágenes de referencia</td><td>Luz, paleta y estilo</td><td>Se proponen dos estilos</td></tr>
+<tr><td>Logo y manual de marca</td><td>Placas, cierre del video y web</td><td>Entrega sin marca</td></tr>
+</tbody></table>
+<p><b>DXF en lugar de DWG.</b> Claude Code no lee DWG directamente. Si el cliente solo tiene DWG, se convierte a DXF. Si trabaja en Revit, se le pide IFC.</p>
+
+<h3>2. Ficha y lista de tomas <span class="e no">Sin probar</span></h3>
+<ul>
+<li><b>Entra:</b> planos, memoria de materiales y brief.</li>
+<li><b>Qué hace Claude Code:</b>
+<ol>
+<li>Extrae niveles, alturas, muros, aberturas, ambientes, superficies y norte.</li>
+<li>Cruza las fuentes: planta contra corte, plano contra planilla, fachada contra memoria.</li>
+<li>Agrupa las unidades por tipología y marca cuáles son espejo de otra y qué pisos se repiten.</li>
+<li>Arma la lista de tomas con la tabla de abajo.</li>
+</ol></li>
+<li><b>Sale:</b> <code>ficha-proyecto.json</code> con cada medida y su plano de origen, <code>dudas.md</code> y <code>tomas.json</code>.</li>
+<li><b>Avanza si:</b> la constructora respondió las dudas. Las medidas faltantes se preguntan, no se completan.</li>
+</ul>
+<h4>Cuántas fotos hacen falta</h4>
+<table><thead><tr><th>Se cuenta por</th><th>Tomas</th><th>Cuándo se ahorra</th></tr></thead><tbody>
+<tr><td>Edificio</td><td>Fachada, terraza del piso elegido, corte y planta de ese piso</td><td>Una planta sirve para todos los pisos iguales: la herramienta la aplica a cada uno</td></tr>
+<tr><td>Tipología</td><td>Living y cocina. Sumá dormitorio y terraza si van en la web o en el pack</td><td>La unidad en espejo usa las mismas fotos dadas vuelta, y la web lo aclara</td></tr>
+<tr><td>Formato</td><td>Horizontal 16:9. Vertical 9:16 si el celular va con fotos realistas</td><td>Sin verticales, el recorrido del celular usa imágenes del modelo</td></tr>
+</tbody></table>
+<p>Contá las tipologías antes de cotizar. En Arrayán se fotografió una de tres: las unidades de un dormitorio y los penthouses quedaron con el aviso "Fotos en preparación".</p>
+
+<h3>3. Modelo 3D <span class="e">Probada en parte</span></h3>
+<p class="dato">Plan de negocio: 2 a 4 días. Sin medición propia</p>
+<p><b>Cambio respecto del borrador:</b> el modelo va en una página web con Three.js, no en Blender. Es lo que se usó en Arrayán, y todas las herramientas de las etapas 4 a 7 leen ese archivo. Blender queda como ayuda para modelar (ver "Herramientas 3D").</p>
+<ul>
+<li><b>Entra:</b> <code>ficha-proyecto.json</code> y planos.</li>
+<li><b>Qué se hace:</b> se parte de <code>contexto/modelo3d/index.html</code> de Arrayán. Se conservan el motor, los materiales y la luz; se reemplazan plantas, unidades, tipologías, entorno, latitud y orientación. Una persona corrige escaleras, barandas, encuentros y cubiertas.</li>
+<li><b>Sale:</b> <code>contexto/modelo3d/index.html</code>, la única fuente de verdad de la forma. Se edita solo en esta etapa: una vez firmado, queda congelado.</li>
+<li><b>Avanza si:</b> una persona midió el modelo contra el plano y firmó: niveles, alturas, cantidad de aberturas, retiros y orientación.</li>
+</ul>
+<h4>Lo que el modelo tiene que ofrecer</h4>
+<p>Las herramientas abren la página con <code>?prueba</code> y leen el objeto <code>PRUEBA</code>. Si falta algo de esta tabla, las etapas siguientes no corren.</p>
+<table><thead><tr><th>Nombre</th><th>Qué es</th></tr></thead><tbody>
+<tr><td><code>N</code></td><td>Niveles, de abajo hacia arriba: <code>id</code>, altura <code>y</code>, ambientes <code>L.amb</code> y tres grupos: <code>base</code> (losa), <code>full</code> (piso entero) y <code>cut</code> (piso cortado a 1,20 m)</td></tr>
+<tr><td><code>U</code></td><td>Unidades: <code>id</code>, piso <code>n</code>, tipología <code>k</code> y estado <code>e</code></td></tr>
+<tr><td><code>TIPO</code>, <code>EST</code>, <code>POLI</code></td><td>Texto, metros y orientación de cada tipología; nombres de los estados; contorno de cada unidad en planta</td></tr>
+<tr><td><code>L.amb</code></td><td>Ambientes: nombre, unidad, m² y una cámara con punto de mira</td></tr>
+<tr><td><code>M</code></td><td>Materiales. Tienen que llamarse igual: <code>vidrio</code>, <code>baranda</code>, <code>hoja</code>, <code>cortina</code>, <code>poche</code>, <code>vent</code>, <code>listones</code>, <code>marca</code></td></tr>
+<tr><td><code>O</code>, <code>J</code></td><td>Cámara exterior (punto de mira, distancia, giro, inclinación) y cámara interior (posición, giro, inclinación)</td></tr>
+<tr><td>Funciones</td><td><code>exterior()</code>, <code>verPlanta(nivel, unidad)</code>, <code>entrar(ambiente)</code>, <code>tocar()</code>, <code>dibuja()</code></td></tr>
+</tbody></table>
+<p>El gancho original no expone todo: <code>herramientas/modelo.mjs</code> agrega el resto en memoria. Si aparece "El modelo cambió, no encuentro", se modificó una línea del motor que ese archivo espera; ajustá la lista <code>PARCHES</code>.</p>
+
+<h3>4. Tomas base y datos <span class="e si">Probada</span></h3>
+<p class="dato">Plan de negocio: 4 horas</p>
+<ol>
+<li>Adaptá todos los archivos de <code>herramientas/</code> con la tabla "Qué cambiar en cada edificio". Empezá por las cámaras, en <code>TOMAS</code> de <code>capturar.mjs</code>. Probá de a una, en baja y fuera de <code>assets</code>. Tarda unos 10 segundos:</li>
+</ol>
+<pre>npm run tomas -- capturas/prueba 40 03-living --version=base --formato=16x9</pre>
+<ol start="2">
+<li>Sacá todas las tomas. Cada una sale en tres versiones con la misma cámara: base, volumen gris y líneas. Las tres arman el comparador de la web.</li>
+<li>Extraé las unidades y las zonas cliqueables, y armá el recorrido provisorio con el modelo solo.</li>
+</ol>
+<pre>npm run tomas
+npm run datos
+node herramientas/secuencia.mjs</pre>
+<ol start="4"><li>Usá las tomas base como fotos provisorias. Sin este paso la web no compila. Cada foto aprobada de la etapa 5 reemplaza a la suya. En PowerShell:</li></ol>
+<pre>mkdir -Force assets/realismo
+Copy-Item assets/base/0[1-6]-*-16x9.png assets/realismo/
+node herramientas/viajes.mjs --fotos</pre>
+<ol start="5"><li>Adaptá los archivos de <code>src/</code> con la misma tabla y mostrale al cliente los encuadres y el recorrido provisorio en la web (<code>npm run dev</code>).</li></ol>
+<ul>
+<li><b>Sale:</b> <code>assets/base</code>, <code>assets/arcilla</code>, <code>assets/lineas</code>, <code>src/data/edificio.json</code>, <code>src/data/zonas.json</code> y los cuadros de <code>public/recorrido</code>.</li>
+<li><b>Avanza si:</b> el cliente aprobó por escrito encuadres y recorrido.</li>
+</ul>
+<h4>Reglas para ubicar las cámaras</h4>
+<ul>
+<li><b>Dos paradas seguidas tienen que compartir imagen.</b> En Arrayán, living y cocina miraban a 125° una de otra y no compartían nada. Se movió la cámara del living junto al ventanal, mirando al fondo, y el giro bajó a unos 57°.</li>
+<li><b>El living mira en el sentido en que se entra</b> desde la terraza.</li>
+<li><b>La planta se mira casi vertical</b> y deja lugar para el panel de datos: a un costado en pantalla ancha, abajo en celular.</li>
+<li><b>La cámara de la planta y la del living van en el mismo piso y la misma unidad.</b> El viaje del corte al living une esas dos fotos.</li>
+</ul>
+
+<h3>5. Fotos realistas <span class="e">Probada en parte</span></h3>
+<p>Se generan con Gemini a partir de cada toma base. Primero una sola fachada. Las demás empiezan cuando esa está aprobada.</p>
+<h4>Orden y referencia de cada foto</h4>
+<p>Cada pedido lleva dos imágenes: primero la toma base, después una foto ya aprobada que marca luz y materiales. La referencia conviene que sea la más parecida, no siempre la fachada.</p>
+<table><thead><tr><th>Orden</th><th>Toma</th><th>Referencia</th></tr></thead><tbody>
+<tr><td>1</td><td>Fachada</td><td>Ninguna</td></tr>
+<tr><td>2</td><td>Terraza</td><td>Fachada aprobada</td></tr>
+<tr><td>3</td><td>Living y corte</td><td>Terraza aprobada</td></tr>
+<tr><td>4</td><td>Cocina y demás ambientes</td><td>Living aprobado de la misma unidad</td></tr>
+<tr><td>5</td><td>Planta</td><td>Corte aprobado</td></tr>
+</tbody></table>
+<h4>Texto para la fachada</h4>
+<blockquote>Editá esta imagen y devolvela en 16:9. Conservá exactamente cámara, encuadre, cantidad de niveles, aberturas, balcones, muros y posición de muebles. Mejorá solo materiales, luz natural, vegetación, vidrio y textura. No agregues texto, carteles, logos ni personas identificables.</blockquote>
+<h4>Texto para las demás</h4>
+<blockquote>Mejorá la primera imagen y devolvela en 16:9. La segunda es solo referencia de luz y materiales: no copies su contenido ni su encuadre. Conservá exactamente cámara, encuadre, muros, puertas, ventanas, aberturas y posición, forma y color de cada mueble. No agregues, quites ni muevas nada. Si la vista es un corte o una planta, mantené los muros cortados con su borde oscuro y todos los ambientes iguales. Mejorá solo materiales, luz natural, vegetación, vidrio y textura. No agregues texto, carteles, logos ni personas identificables.</blockquote>
+<p><b>Sumale siempre los datos que la imagen no deja claros:</b> los materiales de la memoria y lo que se ve a medias. Ejemplos que funcionaron:</p>
+<ul>
+<li>"Los sillones de las terrazas son verde azulado y los parasoles son listones de madera separados: mantenelos así."</li>
+<li>"Por la puerta del fondo se ve un baño interior SIN ventanas, con pared lisa: no agregues ninguna ventana ni reflejos de ventanas."</li>
+<li>"Los placares están cerrados, con tapa lisa de madera: no muestres su interior ni perchas."</li>
+<li>"La escalera tiene un solo tramo, a la izquierda; a su derecha hay piso liso, sin escalones."</li>
+</ul>
+<h4>Pasos</h4>
+<ol>
+<li>En <a href="https://gemini.google.com">gemini.google.com</a>, abrí un chat nuevo por cada foto y por cada reintento. En el mismo chat arrastra la versión anterior.</li>
+<li>Subí la base y la referencia, pegá el texto y descargá el resultado en <code>assets/crudos</code>.</li>
+<li>Importala. El comando rechaza otra proporción, guarda el original, mide los bordes y arma una lámina en <code>capturas/</code> para comparar.</li>
+</ol>
+<pre>node herramientas/realismo.mjs 04-cocina-16x9 --importar=assets/crudos/cocina.jpeg</pre>
+<ol start="4">
+<li>Mirá la lámina con la lista de abajo. Si falla, rehacé la foto con una frase que nombre el error.</li>
+<li>Anotá en el <code>.json</code> de la foto el texto y la referencia reales. Al importar, el comando siempre guarda el texto fijo.</li>
+</ol>
+<figure><img src="cocina.jpg" alt="Tres versiones de la cocina: toma base, foto rechazada con una ventana inventada y foto aprobada"><div class="tres"><span>Toma base</span><span>Rechazada: ventana inventada</span><span>Aprobada en el segundo intento</span></div><figcaption>La foto rechazada pasó la medición automática con 1 px de desvío. La ventana del baño y su reflejo en la heladera solo se detectan a ojo.</figcaption></figure>
+<div class="alto"><p><b>La medición sola no alcanza.</b> Detecta bordes corridos: exige 3 px como máximo en el 90 % de las zonas y al menos 60 % de zonas reconocidas. No detecta objetos agregados. Las dos fotos rechazadas de Arrayán, cocina y planta, la aprobaban.</p></div>
+<h4>Revisión a ojo, foto contra base</h4>
+<ul class="lista">
+<li>Cantidad de niveles, ventanas, puertas y balcones</li>
+<li>Ventanas o reflejos nuevos, sobre todo en vanos y electrodomésticos</li>
+<li>Escaleras: cantidad y posición de los tramos</li>
+<li>Placares cerrados, muebles completos, en su lugar y de su color</li>
+<li>Muros que pasaron a ser vegetación, paneles o vidrio</li>
+<li>Pisos y revestimientos según la memoria, e iguales entre ambientes de la misma unidad</li>
+<li>Barandas, parasoles y pérgolas: separación y color</li>
+<li>Textos, logos o personas agregados</li>
+</ul>
+<p><b>Avanza si:</b> pasa la medición y la lista completa. En Arrayán se toleraron cambios porque es una demostración: un panel de la terraza del penthouse pasó a ser un muro con plantas, y el piso de la cocina quedó más claro que el del modelo. En un proyecto real, esas dos fotos se rehacen.</p>
+<h4>Por API</h4>
+<p>La web de Gemini es gratis pero manual. Por API, la generación necesita facturación activa: unos US$ 0,05 por imagen en 2K, según la página de precios consultada el 23 de diciembre. El script existe y sin <code>--gastar</code> solo muestra el costo. <b>Falta probarlo:</b> hoy usa siempre la fachada como referencia y solo el texto fijo. Antes de usarlo hay que sumarle la referencia y las aclaraciones de cada toma.</p>
+
+<h3>6. Movimiento <span class="e">Probada en parte</span></h3>
+<p>Hay dos técnicas. Los viajes entre vistas se hacen en la propia máquina, sin costo. Los videos dentro de un espacio se generan con Kling.</p>
+<h4>6.A Viajes de cámara sobre el modelo</h4>
+<p>Las fotos aprobadas se proyectan sobre la geometría y se mueve la cámara. La forma no puede cambiar porque sale del modelo. Hacé siempre la prueba antes de la versión completa: guarda ocho cuadros por viaje en <code>capturas/viajes</code>.</p>
+<pre>node herramientas/viajes.mjs --prueba   # mirar antes de seguir
+npm run secuencia                       # recorrido por scroll
+node herramientas/viajes.mjs --fotos    # planta de cada piso
+node herramientas/viajes.mjs            # pisos, livings y tramo de cocina a corte
+node herramientas/secuencia.mjs --video --tramo=02-03,03-04
+node herramientas/paseos.mjs            # video provisorio de cada espacio</pre>
+<figure><img src="viajes.jpg" alt="Cuadros de dos viajes: de la fachada al corte del piso 5, y del corte al living"><figcaption>Arriba, de la fachada al corte del piso 5. Abajo, del corte al living de la 301. A mitad del segundo viaje hay zonas estiradas: ninguna foto las muestra. Se aceptan porque duran un instante y el viaje termina en la foto nítida.</figcaption></figure>
+<table class="corta"><thead><tr><th>Ajuste aprobado</th><th>Valor</th></tr></thead><tbody>
+<tr><td>Viajes por clic</td><td>De 2 a 2,8 s a 60 cuadros por segundo, 1600x900, con arranque y llegada suaves. Uno de ida y otro de vuelta</td></tr>
+<tr><td>Recorrido por scroll</td><td>120 cuadros por tramo en escritorio y 72 en celular</td></tr>
+<tr><td>Tiempo de cálculo</td><td>De 2 a 4 minutos por viaje, con cuatro a la vez</td></tr>
+</tbody></table>
+<p><b>Límite:</b> la proyección usa solo fotos 16:9. El recorrido vertical realista todavía necesita desarrollo, además de las fotos 9:16.</p>
+
+<h4>6.B Video de cada espacio con Kling 4.5</h4>
+<ol>
+<li><b>Cuadro inicial:</b> la foto aprobada, en JPG de 1920x1080.</li>
+<li><b>Cuadro final:</b> el punto más avanzado del video provisorio de <code>paseos.mjs</code>. Miralo ampliado y limpiá los bordes dañados, porque Kling los copia.</li>
+</ol>
+<pre>ffmpeg -i public/espacios/video-03.mp4 -vf "select='eq(n,83)'" -frames:v 1 final.png</pre>
+<ol start="3">
+<li><b>Subida:</b> con <code>media_upload</code> y <code>media_confirm</code>, usando nombres genéricos como <code>inicio.jpg</code> y <code>final.png</code>. Nunca el nombre del cliente ni la dirección.</li>
+<li><b>Cotización:</b> <code>estimate_video_cost</code> no gasta. Mostrá modelo, cantidad y créditos, y esperá el sí.</li>
+<li><b>Borrador:</b> modelo <code>kling_4_5_preview</code>, 5 s, <code>480p</code> con <code>draft: true</code>, 16:9, cuadros <code>start_image</code> y <code>end_image</code>. Tardó unos 3 minutos.</li>
+<li><b>Control:</b> sacá un cuadro por segundo y comparalo con la foto.</li>
+</ol>
+<pre>ffmpeg -i borrador.mp4 -vf "fps=1,scale=960:-1,tile=2x3" -frames:v 1 control.png</pre>
+<ol start="7">
+<li><b>Versión final:</b> 1080p, solo de los borradores aprobados. Es otra generación: se controla de nuevo.</li>
+<li><b>Bucle:</b> se arma ida y vuelta, sin sonido. En el borrador del living se usaron 98 de los cuadros, porque el último segundo tenía defectos.</li>
+</ol>
+<pre>ffmpeg -i clip.mp4 -an -filter_complex "[0:v]trim=end_frame=98,setpts=PTS-STARTPTS,split[a][b];[b]reverse,trim=start_frame=1:end_frame=97,setpts=PTS-STARTPTS[r];[a][r]concat=n=2:v=1" -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -movflags +faststart public/espacios/video-03.mp4</pre>
+<p>Texto que funcionó en el living. Cambiá la lista de objetos por los que se ven en tu foto:</p>
+<blockquote lang="en">One continuous, very slow and steady dolly forward inside a finished apartment living room, gliding at constant speed toward the back wall and ending exactly on the last frame. Only the camera moves. The room is rigid and unchanged: same walls, doorways, kitchen island, three stools, two black pendant lamps, teal armchair, television, sofa and wooden cabinets, all in the same positions, shapes and colors. Doors stay as they are. Constant soft daylight with natural reflections on marble and wood. Photorealistic architectural footage. No cuts, no fades, no morphing, no new objects, no people, no text, no logos.</blockquote>
+<p>Texto que funcionó de la fachada a la terraza:</p>
+<blockquote lang="en">One continuous, unbroken drone shot at constant speed. The camera flies smoothly in a straight line from the wide view of the brick apartment building toward the third-floor balconies on its left corner, ending exactly on the last frame. Only the camera moves. The building is rigid and unchanged: same number of floors, same windows, balconies, glass railings, brick walls and wooden slat screens in the same positions. Constant late-afternoon sunlight. No cuts, no fades, no morphing, no people, no text, no logos, cars parked and still.</blockquote>
+<p><b>Si un clip falla dos veces</b>, va la versión del modelo para ese tramo. <code>paseos.mjs</code> y <code>npm run videos</code> escriben en la misma carpeta: después de poner un clip de Kling, generá solo los otros, por ejemplo <code>paseos.mjs 01,02,04</code>.</p>
+<p><b>Avanza si:</b> en cada cuadro de control coinciden niveles, aberturas, muebles y materiales.</p>
+
+<h3>7. Modelo web <span class="e si">Probada</span></h3>
+<ol>
+<li>Repasá textos y datos con la tabla "Qué cambiar en cada edificio" y buscá que no quede ningún "Arrayán".</li>
+<li>Compilá y corré las pruebas. Tardan unos 4 minutos y tienen que dar BIEN en todas las líneas.</li>
+</ol>
+<pre>npm run build
+npm run probar
+npm run revisar
+npm run preview        # http://localhost:4321</pre>
+<ol start="3">
+<li>Mirá las capturas de <code>capturas/</code> y recorré la web a mano, en computadora y en un teléfono real.</li>
+</ol>
+<table><thead><tr><th>Criterio</th><th>Tope</th><th>Arrayán</th></tr></thead><tbody>
+<tr><td>Contenido principal con 4G lenta</td><td>2,5 s</td><td>2,34 s en escritorio, 1,70 s en celular</td></tr>
+<tr><td>Carga inicial</td><td>1,5 MB</td><td>0,39 MB y 0,20 MB</td></tr>
+<tr><td>Tramo más pesado del recorrido</td><td>6 MB y 2,5 MB</td><td>5,33 MB y 2,02 MB</td></tr>
+<tr><td>Salto de imagen con la rueda del mouse</td><td>8 cuadros de 120</td><td>2 cuadros</td></tr>
+<tr><td>Ida y vuelta del recorrido</td><td>Imágenes iguales</td><td>Sin diferencia</td></tr>
+<tr><td>Texto, contraste, consola</td><td>14 px o más, AA, sin errores</td><td>Cumple</td></tr>
+</tbody></table>
+<p>Tiene que funcionar también con teclado, con movimiento reducido y sin JavaScript: en esos dos últimos casos se ven seis imágenes fijas con sus textos. No carga nada de otros dominios.</p>
+<p><b>Avanza si:</b> todas las pruebas dan BIEN y la clave de Gemini no aparece en <code>dist/</code>.</p>
+
+<h3>8. Control y entrega <span class="e no">Sin probar</span></h3>
+<p class="dato">Plan de negocio: 2 horas de control, más el montaje</p>
+<ol>
+<li>Se completa y firma el checklist de 20 puntos del plan de negocio.</li>
+<li>Se monta el video comercial en DaVinci Resolve, con música, locución y placas.</li>
+<li>Se agrega la leyenda: «Imágenes ilustrativas; el proyecto puede sufrir modificaciones».</li>
+<li>El cliente confirma por escrito precios, superficies y estado de cada unidad antes de publicar.</li>
+</ol>
+<ul>
+<li><b>Sale:</b> fotos, videos, modelo web y acta de conformidad.</li>
+<li><b>Avanza si:</b> el checklist está firmado. Si cambió la forma del edificio, la toma se descarta.</li>
+</ul>
+<p>Si el cliente cambia el proyecto, se corrige el modelo en la etapa 3 y se rehacen solo las tomas afectadas, con sus viajes y videos.</p>
+
+<h2>Qué cambiar en cada edificio</h2>
+<p>Las herramientas tienen medidas y nombres de Arrayán escritos adentro. Se cambian en este orden. Mientras no se unifiquen en un solo archivo de configuración, esta tabla es la lista de control.</p>
+<table class="ancha"><thead><tr><th>Archivo</th><th>Qué se adapta</th></tr></thead><tbody>
+<tr><td><code>contexto/modelo3d/index.html</code></td><td>El edificio completo (etapa 3)</td></tr>
+<tr><td><code>herramientas/capturar.mjs</code></td><td><code>TOMAS</code>: cámaras, piso y unidad de cada toma</td></tr>
+<tr><td><code>herramientas/extraer-datos.mjs</code></td><td>Nombre y ubicación. Origen y medidas de la fachada: 22 m de frente, de z = −6 a z = 7,6. Retiro del último piso. Números de piso 3 y 7</td></tr>
+<tr><td><code>herramientas/secuencia.mjs</code></td><td><code>TRAMOS</code> y el piso de los interiores, <code>N[3]</code></td></tr>
+<tr><td><code>herramientas/viajes.mjs</code></td><td><code>VIAJES</code>: lista de pisos, piso de la foto (<code>corte: 3</code>), unidades en espejo, y la caja del edificio: ±11,4 m por −6,4 a 8 m</td></tr>
+<tr><td><code>herramientas/proyeccion.mjs</code></td><td>La misma caja. <code>pisosY[7]</code> y sus ciclos: cantidad de pisos. <code>pisosY[2]</code>: piso de la foto. La excepción del último piso, que comparte solo parte de la planta</td></tr>
+<tr><td><code>herramientas/paseos.mjs</code></td><td><code>PASEOS</code>: cuánto avanza la cámara en cada espacio</td></tr>
+<tr><td><code>src/data/paradas.ts</code></td><td>Títulos y descripciones de las seis paradas</td></tr>
+<tr><td><code>src/data/tramos.json</code></td><td>Qué porción del scroll ocupa cada tramo</td></tr>
+<tr><td><code>src/data/espacios.ts</code></td><td>Qué unidades tienen fotos propias, prestadas o en espejo</td></tr>
+<tr><td><code>src/components/</code>, <code>src/pages/</code>, <code>src/scripts/</code></td><td>Buscar <code>Arrayán</code>, <code>arrayan</code>, <code>301</code>, <code>302</code>, <code>701</code>, <code>'03'</code> y <code>=== 7</code></td></tr>
+<tr><td><code>herramientas/probar-*.mjs</code> y <code>revisar.mjs</code></td><td>Unidades, pisos y rutas que se prueban</td></tr>
+</tbody></table>
+<p>Los ejemplos de demostración llevan "Proyecto de demostración" y estado ficticio. En un proyecto de cliente, esos rótulos se reemplazan por los datos reales y se mantiene "Imagen ilustrativa". <code>herramientas/preparar-modelo.mjs</code> quedó sin uso.</p>
+
+<h2>Errores que ya resolvimos</h2>
+<table><thead><tr><th>Qué se vio</th><th>Por qué</th><th>Qué hacer</th></tr></thead><tbody>
+<tr><td>Un video tendría que inventar parte del ambiente</td><td>Dos cámaras seguidas no compartían imagen</td><td>Mover la cámara en la etapa 4, antes de generar fotos</td></tr>
+<tr><td>Ventana, tramo de escalera o perchas inventadas</td><td>La base mostraba esa zona oscura o ambigua</td><td>Chat nuevo y una frase que describa qué hay ahí</td></tr>
+<tr><td>Lámparas dobladas y barandas cortadas en los videos</td><td>Al mover la cámara se ve algo que la foto tapaba</td><td>Movimientos cortos y una sola foto por espacio: 35 cm en interiores</td></tr>
+<tr><td>Tapas negras y destellos al abrir el edificio</td><td>El corte pasaba por el medio de una losa</td><td>Ya está en <code>viajes.mjs</code>: el corte saltea las losas</td></tr>
+<tr><td>Muebles de otro piso en el penthouse</td><td>Se aplicaba la planta tipo a un piso distinto</td><td>Limitar qué parte de la planta comparte cada piso</td></tr>
+<tr><td>El scroll iba a los saltos</td><td>60 imágenes sueltas por tramo y sin inercia</td><td>120 cuadros en video H.264 por partes, más inercia. Las imágenes sueltas quedan de respaldo</td></tr>
+<tr><td>El final del clip de Kling tenía defectos</td><td>Los traía el cuadro final</td><td>Limpiarlo antes de subirlo</td></tr>
+<tr><td>"Requires basic plan or higher"</td><td>Seedance no está en el plan gratis</td><td>Usar el borrador de Kling o un plan pago. Ese rechazo no cobra</td></tr>
+<tr><td>ffmpeg no aparece después de instalarlo</td><td>La terminal abierta no ve el cambio</td><td>Abrir otra terminal. <code>video.mjs</code> lo encuentra solo</td></tr>
+</tbody></table>
+
+<h2>Costos y créditos</h2>
+<p>Cotizaciones de Higgsfield por un clip de 5 segundos, pedidas por la conexión MCP el 23 de diciembre de 2026. Ese día había una promoción de precios vigente hasta el 3 de enero, y no pudimos confirmar si afecta a estos modelos. <b>Cotizá de nuevo en cada proyecto.</b></p>
+<table><thead><tr><th>Modelo</th><th>Calidad</th><th>Créditos</th><th>Uso</th></tr></thead><tbody>
+<tr><td>Kling 4.5, borrador</td><td>480p</td><td>5</td><td>Elegido. Probado dos veces, respetó la forma</td></tr>
+<tr><td>Kling 4.5</td><td>1080p</td><td>12,5</td><td>Elegido para la versión final. Sin probar</td></tr>
+<tr><td>MAGI-2</td><td>1080p</td><td>12,5</td><td>Alternativa sin probar</td></tr>
+<tr><td>Seedance 2.0 Mini</td><td>720p</td><td>5</td><td>Rechazado en el plan gratis</td></tr>
+<tr><td>Wan 3.0</td><td>720p / 1080p</td><td>7,5 / 15</td><td>Alternativa sin probar</td></tr>
+<tr><td>Seedance 2.6</td><td>1080p</td><td>80</td><td>Es lo que usa el modo automático. No dejar el modelo en <code>auto</code></td></tr>
+</tbody></table>
+<h4>Estimación por proyecto con Kling</h4>
+<table><thead><tr><th>Concepto</th><th>Cuenta</th><th>Créditos</th></tr></thead><tbody>
+<tr><td>Modelo web: cuatro espacios</td><td>4 borradores y 4 finales; con un reintento de cada uno, el doble</td><td>70 a 140</td></tr>
+<tr><td>Video comercial de 60 s</td><td>12 clips de 5 s: 12 borradores y 12 finales; con un reintento de cada uno, el doble</td><td>210 a 420</td></tr>
+<tr><td><b>Total</b></td><td></td><td><b>280 a 560</b></td></tr>
+</tbody></table>
+<p>El borrador anterior calculaba de 1.860 a 2.060 créditos porque usaba Seedance 2.5. Con Kling, un proyecto entra en el plan Plus: 1.000 créditos por US$ 39 el primer mes y US$ 49 los siguientes. El Ultra trae 3.000 por US$ 79 el primer mes y US$ 129 después. Los créditos vencen en cada ciclo.</p>
+<p><b>Gasto real de Arrayán:</b> 10 créditos gratis, en dos borradores de Kling. Las ocho fotos de Gemini, seis aprobadas y dos rechazadas, no tuvieron costo. Del primer pedido a la web lista pasaron unas 8 horas, entre las 16:12 y las 00:29, con esperas y varias herramientas programadas en el camino. No incluye el modelo 3D.</p>
+
+<h2>Reglas de seguridad</h2>
+<table class="corta"><tbody>
+<tr><td>Gasto</td><td>Ninguna generación con costo sin mostrar modelo, cantidad y créditos, y recibir un sí. Fijá un tope por proyecto en <code>CLAUDE.md</code>; el del prototipo fue de 300. Higgsfield <a href="https://selzee.com/blog/higgsfield-mcp">no trae un tope para agentes</a>.</td></tr>
+<tr><td>Datos del cliente</td><td>A Gemini y Higgsfield se suben solo renders, sin nombre, dirección ni planos. Claude Code envía a Anthropic lo que lee: si el cliente no lo permite, las etapas 2 y 3 se hacen a mano.</td></tr>
+<tr><td>Cuentas gratuitas</td><td>Antes del primer cliente, leé las condiciones de Gemini y Higgsfield sobre uso comercial y uso de lo que se sube. Todavía no se revisaron.</td></tr>
+<tr><td>Clave de Gemini</td><td>Vive solo en <code>.env</code>. Nunca en el navegador, en el repositorio, en el chat ni en los registros.</td></tr>
+<tr><td>Marca de agua</td><td>Las imágenes de Gemini llevan SynthID, invisible. No se quita.</td></tr>
+<tr><td>Textos</td><td>No se inventan clientes, testimonios, cifras ni premios. No se pone "IA" en titulares.</td></tr>
+<tr><td>Originales</td><td><code>contexto/planos</code> y <code>assets/crudos</code> no se modifican. El modelo se corrige solo en la etapa 3, con nueva medición y firma.</td></tr>
+</tbody></table>
+
+<h2>Herramientas 3D</h2>
+<p>El modelo final es siempre la página web de la etapa 3. Estas opciones sirven para llegar a ella y ninguna se probó todavía.</p>
+<table><thead><tr><th>Herramienta</th><th>Conexión con Claude</th><th>Cuándo conviene</th><th>Límite</th></tr></thead><tbody>
+<tr><td><b>Blender</b></td><td><a href="https://aiartimind.com/claude-code-blender/">Servidor MCP de Blender Lab</a>, pide Blender 5.1 o posterior</td><td>Planos en DXF (con <a href="https://extensions.blender.org/add-ons/cad2cube/">CAD2Cube</a>) o IFC (con <a href="https://osarch.org/2026/04/17/bonsai-0-8-5-released/">Bonsai</a>), y piezas difíciles de programar</td><td>Hay que exportar a GLB y armar los grupos y nombres de la etapa 3. El servidor ejecuta código sin restricciones: trabajar sobre una copia</td></tr>
+<tr><td><b>SketchUp</b></td><td><a href="https://help.sketchup.com/en/sketchup-claude-connector">Conector de Trimble</a></td><td>El cliente ya tiene un SKP: se exporta y se sigue en Blender</td><td>No edita ni renderiza un SKP existente</td></tr>
+<tr><td><b>Revit</b></td><td><a href="https://help.autodesk.com/cloudhelp/ENU/ADSKMCP-RevitMcp/files/ADSKMCP_RevitMcp_revit_mcp_server_html.html">Servidor MCP de Autodesk</a>, vista previa</td><td>El cliente ya tiene un RVT: se le pide IFC</td><td>Exige Revit 2027.2 o posterior, con licencia paga</td></tr>
+</tbody></table>
+
+<h2>Pendientes antes del primer cliente</h2>
+<ul class="lista">
+<li>Modelar un edificio desde planos reales y registrar las horas de las etapas 1 a 3</li>
+<li>Generar un video final de Kling en 1080p y controlarlo</li>
+<li>Pasar a un solo archivo de configuración los datos de "Qué cambiar en cada edificio"</li>
+<li>Sumar a <code>realismo.mjs</code> la referencia y las aclaraciones de cada toma, y probarlo por API</li>
+<li>Completar una tipología con dormitorio y las fotos verticales para celular</li>
+<li>Revisar las condiciones de uso comercial de Gemini y Higgsfield</li>
+<li>Decidir qué pack incluye el modelo web y a qué precio: hoy no figura en ninguno</li>
+<li>Probar la web en un teléfono real y con lector de pantalla</li>
+</ul>
+
+<h2>Fuentes</h2>
+<ul>
+<li>Registro del prototipo Arrayán, del 23 y 24 de diciembre de 2026: comandos, pedidos, cotizaciones y pruebas</li>
+<li>Plan de negocio de PerspectivePro, borrador 1.0, y reglas del prototipo (documentos internos)</li>
+<li>Precios de Gemini: <a href="https://aistudio.google.com/docs/pricing">aistudio.google.com/docs/pricing</a></li>
+<li>Higgsfield: <a href="https://higgsfield.ai/blog/Generate-AI-Videos-From-Claude-with-Higgsfield-MCP">conexión MCP con Claude</a>, <a href="https://higgsfield.ai/pricing.md">planes</a> y <a href="https://github.com/higgsfield-ai/skills/blob/main/higgsfield-generate/references/media-inputs.md">entradas de cada modelo</a></li>
+<li>Las fuentes sobre Blender, SketchUp y Revit son las del borrador del 23 de diciembre y no se volvieron a consultar</li>
+</ul>
+</body></html>

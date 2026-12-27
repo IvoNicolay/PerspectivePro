@@ -1,0 +1,18 @@
+{
+  "modelo": "Gemini, generada a mano en la web",
+  "prompt": "Conservá exactamente cámara, encuadre, cantidad de niveles, aberturas, balcones, muros y posición de muebles. Mejorá solo materiales, luz natural, vegetación, vidrio y textura. No agregues texto, carteles, logos ni personas identificables.",
+  "referencia": null,
+  "fecha": "2026-12-23T23:17:30.520Z",
+  "base": "assets/base/01-fachada-16x9.png",
+  "crudo": "assets/crudos/01-fachada-16x9-20261223231730.jpeg",
+  "tamano": [
+    2688,
+    1512
+  ],
+  "desvio": {
+    "bloques": 185,
+    "reconocidos": 100,
+    "mediana": 0,
+    "p90": 1
+  }
+}

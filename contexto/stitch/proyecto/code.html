@@ -1,0 +1,536 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edificio Ellauri 240 — Proyecto de demostración | PerspectivePro</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'paper': '#EFEDE8',
+        'ink': '#17191A',
+        'concrete': '#6B6A65',
+        'hairline': '#C9C6BE',
+        'accent': '#B5472F',
+        'on-accent': '#FFFFFF',
+        'light-primary': '#17191A',
+        'light-on-primary': '#EFEDE8',
+        'light-surface': '#EFEDE8',
+        'light-on-surface': '#17191A',
+        'light-surface-variant': '#E5E2DB',
+        'light-on-surface-variant': '#666561',
+        'light-outline': '#C9C6BE',
+        'dark-primary': '#EFEDE8',
+        'dark-on-primary': '#17191A',
+        'dark-surface': '#17191A',
+        'dark-on-surface': '#EFEDE8',
+        'dark-surface-variant': '#232527',
+        'dark-on-surface-variant': '#C9C6BE',
+        'dark-outline': '#3A3C3E',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '48px',
+      },
+      fontFamily: {
+        'display': ['"Archivo"', 'sans-serif'],
+        'headline': ['"Archivo"', 'sans-serif'],
+        'title': ['"Archivo"', 'sans-serif'],
+        'body': ['"Archivo"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+        'label': ['"IBM Plex Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '52px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.8px', fontWeight: '500' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '500' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '400' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'curtain-linear': '240ms',
+        'slider-drag': '0ms',
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'curtain-linear': '0ms',
+        'slider-drag': '0ms',
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'curtain-linear': 'linear',
+        'slider-drag': 'linear',
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112.5,400;112.5,500;112.5,600;100,400;100,500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <style>
+    [hidden] { display: none !important; }
+    .font-expanded { font-variation-settings: "wdth" 112.5; }
+  </style>
+</head>
+<body class="bg-paper text-ink font-body antialiased selection:bg-accent selection:text-on-accent min-h-[1024px]" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Top Navigation / Drawing Sheet Header (Shell parity with Inicio) -->
+  <header class="w-full border-b border-ink bg-paper sticky top-0 z-40">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12 grid grid-cols-12 items-center h-20 gap-4">
+      <div class="col-span-6 lg:col-span-3 flex items-center gap-3">
+        <a href="../inicio/Inicio.html" class="font-headline font-expanded text-title-md text-ink tracking-tight flex items-center gap-2.5">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.25">
+            <rect x="1" y="1" width="16" height="16"></rect>
+            <line x1="1" y1="12" x2="17" y2="12"></line>
+            <line x1="11" y1="1" x2="11" y2="17"></line>
+          </svg>
+          <span data-design-text-token="title-md">PerspectivePro</span>
+        </a>
+      </div>
+
+      <nav aria-label="Navegación principal" class="hidden lg:flex lg:col-span-6 items-center gap-8">
+        <a href="../inicio/Inicio.html#proyectos" class="font-mono text-mono-md text-accent transition-colors duration-state-change">
+          <span data-design-text-token="mono-md">Proyectos</span>
+        </a>
+        <a href="../inicio/Inicio.html#proceso" class="font-mono text-mono-md text-ink hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="mono-md">Proceso</span>
+        </a>
+        <a href="../inicio/Inicio.html#precios" class="font-mono text-mono-md text-ink hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="mono-md">Precios</span>
+        </a>
+        <a href="../inicio/Inicio.html#contacto" class="font-mono text-mono-md text-ink hover:text-accent transition-colors duration-state-change">
+          <span data-design-text-token="mono-md">Contacto</span>
+        </a>
+      </nav>
+
+      <div class="col-span-6 lg:col-span-3 flex justify-end">
+        <!-- COMPONENT: button-primary -->
+        <a href="../inicio/Inicio.html#contacto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-ink text-paper px-5 py-2.5 rounded-none border border-ink hover:bg-accent hover:border-accent hover:text-on-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tracking-wider">Pedir presupuesto</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full">
+    <!-- 1. FULL-BLEED VIDEO SECTION (Dark #17191A) + TITLE BLOCK (CAJETÍN) -->
+    <section class="w-full bg-dark-surface text-dark-on-surface border-b border-ink">
+      <!-- Top Project Context Strip -->
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12 py-4 flex flex-wrap items-center justify-between gap-4 border-b border-dark-outline">
+        <div class="flex items-center gap-4">
+          <a href="../inicio/Inicio.html#proyectos" class="inline-flex items-center gap-2 font-mono text-mono-sm text-dark-on-surface-variant hover:text-dark-on-surface uppercase">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.25">
+              <line x1="12" y1="7" x2="2" y2="7"></line>
+              <polyline points="6,3 2,7 6,11"></polyline>
+            </svg>
+            <span data-design-text-token="mono-sm">Volver a proyectos</span>
+          </a>
+          <span class="text-dark-outline">|</span>
+          <span class="inline-flex items-center gap-2">
+            <span class="inline-block w-2 h-2 bg-accent"></span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface uppercase tracking-wider">Proyecto de demostración</span>
+          </span>
+        </div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant tabular-nums">
+          REEL DE OBRA · 01:00 · 16:9
+        </span>
+      </div>
+
+      <!-- Full-bleed 16:9 Video Frame -->
+      <div class="relative w-full aspect-[16/9] max-h-[680px] overflow-hidden bg-dark-surface">
+        <img src="images/image_1.png" alt="Video de recorrido exterior del Edificio Ellauri 240 en Punta Carretas" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-ink/25 flex items-center justify-center">
+          <button type="button" aria-label="Reproducir video completo del proyecto" class="inline-flex items-center gap-3 bg-dark-surface text-dark-on-surface border border-dark-on-surface px-6 py-3.5 hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change cursor-pointer">
+            <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="currentColor">
+              <polygon points="3,1 13,7 3,13"></polygon>
+            </svg>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm uppercase tracking-wider">Reproducir video de pre-venta (60 s)</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Title Block (Cajetín): ubicación, niveles, unidades, estado -->
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12 py-8">
+        <div class="grid grid-cols-12 gap-8 items-end pb-8 border-b border-dark-outline">
+          <div class="col-span-12 lg:col-span-8">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant uppercase tracking-wider mb-2">
+              PROYECTO DE DEMOSTRACIÓN · LÁMINA A-02
+            </span>
+            <h1 data-design-text-token="display-lg" class="font-display font-expanded text-display-lg-mobile lg:text-display-lg text-dark-on-surface">
+              Edificio Ellauri 240
+            </h1>
+          </div>
+          <div class="col-span-12 lg:col-span-4 flex lg:justify-end">
+            <!-- COMPONENT: button-with-icon -->
+            <a href="../inicio/Inicio.html#contacto" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-3 bg-accent text-on-accent px-6 py-3.5 rounded-none border border-accent hover:bg-paper hover:text-ink hover:border-paper transition-colors duration-state-change">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25">
+                <line x1="2" y1="8" x2="13" y2="8"></line>
+                <polyline points="9,4 13,8 9,12"></polyline>
+              </svg>
+              <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tracking-wider">Quiero esto para mi proyecto</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Cajetín técnico de 4 datos -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 border-b border-dark-outline divide-y lg:divide-y-0 lg:divide-x divide-dark-outline">
+          <div class="py-5 pr-6">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant uppercase">Ubicación</span>
+            <span data-design-text-token="title-md" class="block font-headline text-title-md text-dark-on-surface mt-1">Punta Carretas, Montevideo</span>
+          </div>
+          <div class="py-5 lg:px-6">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant uppercase">Niveles</span>
+            <span data-design-text-token="title-md" class="block font-headline text-title-md text-dark-on-surface mt-1 tabular-nums">8 niveles + azotea</span>
+          </div>
+          <div class="py-5 lg:px-6">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant uppercase">Unidades</span>
+            <span data-design-text-token="title-md" class="block font-headline text-title-md text-dark-on-surface mt-1 tabular-nums">24 departamentos</span>
+          </div>
+          <div class="py-5 lg:pl-6">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-dark-on-surface-variant uppercase">Estado</span>
+            <span data-design-text-token="title-md" class="block font-headline text-title-md text-dark-on-surface mt-1">Pre-venta en pozo</span>
+          </div>
+        </div>
+
+        <div class="pt-3 flex items-center justify-between">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Imagen ilustrativa</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-dark-on-surface-variant">Pack Comercial · 8 imágenes + video 60 s + 3 plantas</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GALERÍA CON RÓTULOS DE VISTA -->
+    <section class="w-full border-b border-ink bg-paper">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
+        <div class="grid grid-cols-12 gap-6 items-center border-b border-ink pb-6 mb-12">
+          <div class="col-span-12 lg:col-span-6">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-accent uppercase tracking-wider mb-2">
+              01 / GALERÍA DE VISTAS
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline font-expanded text-headline-lg-mobile lg:text-headline-lg text-ink">
+              Renders exteriores e interiores
+            </h2>
+          </div>
+          <div class="col-span-12 lg:col-span-6">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              Cada imagen responde a una cámara definida sobre el modelo 3D aprobado, con iluminación natural correspondiente a la orientación real del padrón.
+            </p>
+          </div>
+        </div>
+
+        <!-- Asymmetric Gallery Grid -->
+        <div class="grid grid-cols-12 gap-x-8 gap-y-16 items-start">
+          <!-- Vista 01: Interior 16:9 (8 cols) -->
+          <figure class="col-span-12 lg:col-span-8 flex flex-col">
+            <div class="flex items-center justify-between border-t border-b border-ink py-2.5 mb-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink uppercase">PROYECTO DE DEMOSTRACIÓN · VISTA 01</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ESC. 1:50 · INTERIOR</span>
+            </div>
+            <div class="border border-ink overflow-hidden aspect-[16/9]">
+              <img src="images/image_2.png" alt="Estar comedor de unidad piso 6 con ventanales hacia la copa de los árboles" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="grid grid-cols-12 border-b border-hairline py-4 gap-4 items-center">
+              <div class="col-span-12 sm:col-span-7">
+                <span data-design-text-token="title-md" class="block font-headline text-title-md text-ink">Estar comedor · Unidad 602</span>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant mt-1">Luz natural de tarde · Hormigón visto y roble</span>
+              </div>
+              <div class="col-span-12 sm:col-span-5 sm:text-right">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Imagen ilustrativa</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Vista 02: Acceso 4:3 (4 cols, offset) -->
+          <figure class="col-span-12 lg:col-span-4 lg:mt-16 flex flex-col">
+            <div class="flex items-center justify-between border-t border-b border-ink py-2.5 mb-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink uppercase">VISTA 02</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ESC. 1:50</span>
+            </div>
+            <div class="border border-ink overflow-hidden aspect-[4/3]">
+              <img src="images/image_3.png" alt="Hall de acceso peatonal en travertino y carpintería bronce" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="border-b border-hairline py-4">
+              <span data-design-text-token="title-md" class="block font-headline text-title-md text-ink">Acceso peatonal · Planta baja</span>
+              <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant mt-1">Travertino apomazado · Imagen ilustrativa</span>
+            </figcaption>
+          </figure>
+
+          <!-- Vista 03: Azotea 4:3 (6 cols) -->
+          <figure class="col-span-12 lg:col-span-6 flex flex-col">
+            <div class="flex items-center justify-between border-t border-b border-ink py-2.5 mb-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink uppercase">PROYECTO DE DEMOSTRACIÓN · VISTA 03</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ESC. 1:75 · EXTERIOR</span>
+            </div>
+            <div class="border border-ink overflow-hidden aspect-[4/3]">
+              <img src="images/image_4.png" alt="Azotea común con pérgola de madera y vista abierta hacia el río" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="grid grid-cols-12 border-b border-hairline py-4 gap-4 items-center">
+              <div class="col-span-12 sm:col-span-7">
+                <span data-design-text-token="title-md" class="block font-headline text-title-md text-ink">Azotea y parrillero · Nivel 9</span>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant mt-1">Pérgola en lapacho y vista al oeste</span>
+              </div>
+              <div class="col-span-12 sm:col-span-5 sm:text-right">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Imagen ilustrativa</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <!-- Vista 04: Fachada 4:3 (6 cols) -->
+          <figure class="col-span-12 lg:col-span-6 flex flex-col">
+            <div class="flex items-center justify-between border-t border-b border-ink py-2.5 mb-3">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink uppercase">PROYECTO DE DEMOSTRACIÓN · VISTA 04</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ESC. 1:100 · FACHADA</span>
+            </div>
+            <div class="border border-ink overflow-hidden aspect-[4/3]">
+              <img src="images/image_1.png" alt="Fachada principal sobre calle Ellauri con parasoles de cedro" class="w-full h-full object-cover">
+            </div>
+            <figcaption class="grid grid-cols-12 border-b border-hairline py-4 gap-4 items-center">
+              <div class="col-span-12 sm:col-span-7">
+                <span data-design-text-token="title-md" class="block font-headline text-title-md text-ink">Fachada principal · Calle Ellauri</span>
+                <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant mt-1">Estado: Pre-venta en pozo</span>
+              </div>
+              <div class="col-span-12 sm:col-span-5 sm:text-right">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Imagen ilustrativa</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PLANTAS AMOBLADAS CON SELECTOR DE UNIDAD -->
+    <section id="plantas" class="w-full border-b border-ink bg-paper">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
+        <div class="grid grid-cols-12 gap-6 items-center border-b border-ink pb-6 mb-12">
+          <div class="col-span-12 lg:col-span-6">
+            <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-accent uppercase tracking-wider mb-2">
+              02 / PLANTAS AMOBLADAS
+            </span>
+            <h2 data-design-text-token="headline-lg" class="font-headline font-expanded text-headline-lg-mobile lg:text-headline-lg text-ink">
+              Selector de unidades
+            </h2>
+          </div>
+          <div class="col-span-12 lg:col-span-6">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose">
+              Plantas técnicas limpias y amobladas a escala real para que el comprador entienda proporciones y equipamiento desde el primer contacto.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-8 lg:gap-12 items-start">
+          <!-- Left 4 cols: Unit Selector + Unit Schedule -->
+          <div class="col-span-12 lg:col-span-4 flex flex-col gap-8">
+            <div role="tablist" aria-label="Selector de unidades" class="border-t border-ink divide-y divide-ink border-b">
+              <button type="button" role="tab" aria-selected="true" data-unit-btn="101" class="unit-tab w-full text-left px-4 py-4 bg-ink text-paper flex items-center justify-between cursor-pointer transition-colors duration-state-change">
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md">Unidad 101 · 1 Dormitorio</span>
+                  <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm opacity-80 mt-0.5 tabular-nums">60 m² totales · Frente</span>
+                </div>
+                <span class="w-2 h-2 bg-accent"></span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-unit-btn="204" class="unit-tab w-full text-left px-4 py-4 bg-paper text-ink hover:bg-light-surface-variant flex items-center justify-between cursor-pointer transition-colors duration-state-change">
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md">Unidad 204 · 2 Dormitorios</span>
+                  <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant mt-0.5 tabular-nums">93 m² totales · Esquina</span>
+                </div>
+                <span class="w-2 h-2 bg-transparent"></span>
+              </button>
+
+              <button type="button" role="tab" aria-selected="false" data-unit-btn="701" class="unit-tab w-full text-left px-4 py-4 bg-paper text-ink hover:bg-light-surface-variant flex items-center justify-between cursor-pointer transition-colors duration-state-change">
+                <div>
+                  <span data-design-text-token="title-md" class="block font-headline text-title-md">Unidad 701 · 3 Dormitorios</span>
+                  <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-light-on-surface-variant mt-0.5 tabular-nums">156 m² totales · Retiro</span>
+                </div>
+                <span class="w-2 h-2 bg-transparent"></span>
+              </button>
+            </div>
+
+            <!-- Selected Unit Specs Schedule -->
+            <div class="border-t border-hairline divide-y divide-hairline border-b">
+              <div class="py-3 flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Superficie cubierta</span>
+                <span id="unit-covered" data-design-text-token="mono-md" class="font-mono text-mono-md text-ink tabular-nums">54 m²</span>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Terraza</span>
+                <span id="unit-terrace" data-design-text-token="mono-md" class="font-mono text-mono-md text-ink tabular-nums">6 m²</span>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Orientación</span>
+                <span id="unit-orientation" data-design-text-token="mono-md" class="font-mono text-mono-md text-ink">Norte</span>
+              </div>
+              <div class="py-3 flex items-center justify-between">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Escala gráfica</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink tabular-nums">1:50</span>
+              </div>
+            </div>
+
+            <!-- Primary CTA -->
+            <!-- COMPONENT: button-primary -->
+            <a href="../inicio/Inicio.html#contacto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center bg-ink text-paper px-6 py-3.5 rounded-none border border-ink hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change">
+              <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tracking-wider">Quiero esto para mi proyecto</span>
+            </a>
+          </div>
+
+          <!-- Right 8 cols: Furnished Floor Plan Drawing -->
+          <div class="col-span-12 lg:col-span-8 flex flex-col">
+            <div class="flex items-center justify-between border-t border-b border-ink py-2.5 mb-3">
+              <span id="unit-plan-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink uppercase">PLANTA AMOBLADA · UNIDAD 101 · PROYECTO DE DEMOSTRACIÓN</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">ESC. 1:50</span>
+            </div>
+            <div class="border border-ink bg-paper overflow-hidden aspect-[4/3]">
+              <img id="unit-plan-img" src="images/image_5.png" alt="Planta amoblada de Unidad 101 de 1 dormitorio" class="w-full h-full object-cover">
+            </div>
+            <div class="flex items-center justify-between pt-2.5">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant">Imagen ilustrativa · Cotas sujetas a proyecto ejecutivo</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-ink uppercase">Proyecto de demostración</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CIERRE / LLAMADO FINAL -->
+    <section class="w-full border-b border-ink bg-paper">
+      <div class="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 grid grid-cols-12 gap-8 items-center">
+        <div class="col-span-12 lg:col-span-8">
+          <span data-design-text-token="mono-sm" class="block font-mono text-mono-sm text-accent uppercase tracking-wider mb-2">
+            PRÓXIMA OBRA
+          </span>
+          <h2 data-design-text-token="headline-lg" class="font-headline font-expanded text-headline-lg-mobile lg:text-headline-lg text-ink">
+            ¿Tenés un proyecto en etapa de planos?
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant mt-2 max-w-prose">
+            Armamos tu paquete de renders, video y plantas amobladas para salir a pre-venta con documentación clara.
+          </p>
+        </div>
+        <div class="col-span-12 lg:col-span-4 flex lg:justify-end">
+          <a href="../inicio/Inicio.html#contacto" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center bg-ink text-paper px-6 py-4 rounded-none border border-ink hover:bg-accent hover:border-accent hover:text-on-accent transition-colors duration-state-change">
+            <span data-design-text-token="label-md" class="font-mono text-label-md uppercase tracking-wider">Quiero esto para mi proyecto</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER COMO CAJETÍN DE PLANO -->
+  <footer class="w-full bg-paper">
+    <div class="max-w-[1440px] mx-auto px-6 lg:px-12 py-10">
+      <div class="border border-ink grid grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-ink">
+        <div class="col-span-12 lg:col-span-4 p-4 flex flex-col justify-between gap-4">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Estudio</span>
+          <span data-design-text-token="title-md" class="font-headline font-expanded text-title-md text-ink">PerspectivePro — Visualización arquitectónica</span>
+        </div>
+        <div class="col-span-12 lg:col-span-3 p-4 flex flex-col justify-between gap-4">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Origen / Alcance</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink">Uruguay · Renders, video y plantas</span>
+        </div>
+        <div class="col-span-12 lg:col-span-3 p-4 flex flex-col justify-between gap-4">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Aclaración técnica</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink">Imágenes ilustrativas</span>
+        </div>
+        <div class="col-span-12 lg:col-span-2 p-4 flex flex-col justify-between gap-4">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-light-on-surface-variant uppercase">Lámina</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-ink tabular-nums">A-02 · REV 01</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script data-stitch-original-script="70b6a0b5367b1002===../../images/plan_1d.jpg|||2d1d9d36d353e693===../../images/plan_2d.jpg|||7063c28c7c438f7c===../../images/plan_3d.jpg">
+    (function () {
+      const units = {
+        '101': {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCkGsueC0BVxr5oxMbOvjvRut_DEo5B-gz2d9gHEZ4TrOvXswYfgArzVjOQAuc4aZE_agxM100Rc99CS6ns70p_gXV-dgMZnR7H98AKOLBAFpYqf5Gka-hGaT75Bx_LFiKaB8vcupEE9PgWNnkPAkTosgQyL-vo2dihcH3FJv1PuQf7loZ916NzBNkBDPar_5ZIK4O6RVwy2p19hsuq7mH-7-TTg4shOURzYpZDstq-',
+          alt: 'Planta amoblada de Unidad 101 de 1 dormitorio',
+          label: 'PLANTA AMOBLADA · UNIDAD 101 · PROYECTO DE DEMOSTRACIÓN',
+          covered: '54 m²',
+          terrace: '6 m²',
+          orientation: 'Norte'
+        },
+        '204': {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrAx4Z-bzbaK0ZrT8aHWyZsqY1H7fD3nGnsPmGLCjaFTMajsbcBZYIS5db1XoPjKmyKtkF4pewOducilPLXLZv-Hw489jGD2rU40AhvJPBe0pZfD_pKaKWaJojceo2ZXseZyVSDIfNCPUVt7EF3utthlNHc7Gr0ib59OWi8pds_FczJKO4F0rPK4faGsJh4vJNnSx0yAwAum1PIxJfwo-dodvvfhqaAbZa1w49IiFmaq',
+          alt: 'Planta amoblada de Unidad 204 de 2 dormitorios en esquina',
+          label: 'PLANTA AMOBLADA · UNIDAD 204 · PROYECTO DE DEMOSTRACIÓN',
+          covered: '82 m²',
+          terrace: '11 m²',
+          orientation: 'Noreste'
+        },
+        '701': {
+          img: 'https://lh3.googleusercontent.com/aida/ALJJyrCK10ZU-nwwkMhz72_F9Cvh-NEDEPU2ANg8119vbakpRksKH_PpyTzB-iUUoSRI5oM6eCZnIF6nvtS1-U_JTlLClOACWTTT89-984XiwQCcicKyyoIHkLReFibtpai6K7LAVwniElHr3e76OGo_8ZlfFvS0cUyOrwV26LkSe8k_4iEJZfXHPrBPrZHmjseJXIP6Gtg8krmM3TVCypf7LamiwxQE8hJ2kg12Ercp9SJb',
+          alt: 'Planta amoblada de Unidad 701 de 3 dormitorios con terraza amplia',
+          label: 'PLANTA AMOBLADA · UNIDAD 701 · PROYECTO DE DEMOSTRACIÓN',
+          covered: '124 m²',
+          terrace: '32 m²',
+          orientation: 'Rambla / Sur'
+        }
+      };
+
+      const tabs = document.querySelectorAll('.unit-tab');
+      const imgEl = document.getElementById('unit-plan-img');
+      const labelEl = document.getElementById('unit-plan-label');
+      const coveredEl = document.getElementById('unit-covered');
+      const terraceEl = document.getElementById('unit-terrace');
+      const orientationEl = document.getElementById('unit-orientation');
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', function () {
+          const id = tab.getAttribute('data-unit-btn');
+          const data = units[id];
+          if (!data) return;
+
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.setAttribute('aria-selected', active ? 'true' : 'false');
+            const dot = t.querySelector('span:last-child');
+            if (active) {
+              t.classList.remove('bg-paper', 'text-ink', 'hover:bg-light-surface-variant');
+              t.classList.add('bg-ink', 'text-paper');
+              if (dot) {
+                dot.classList.remove('bg-transparent');
+                dot.classList.add('bg-accent');
+              }
+            } else {
+              t.classList.remove('bg-ink', 'text-paper');
+              t.classList.add('bg-paper', 'text-ink', 'hover:bg-light-surface-variant');
+              if (dot) {
+                dot.classList.remove('bg-accent');
+                dot.classList.add('bg-transparent');
+              }
+            }
+          });
+
+          imgEl.src = data.img;
+          imgEl.alt = data.alt;
+          labelEl.textContent = data.label;
+          coveredEl.textContent = data.covered;
+          terraceEl.textContent = data.terrace;
+          orientationEl.textContent = data.orientation;
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

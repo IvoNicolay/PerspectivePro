@@ -1,0 +1,11 @@
+---
+interface Props { href?: string; tono?: 'tinta' | 'borde' | 'acento'; class?: string; [dato: `data-${string}`]: string | undefined }
+const { href, tono = 'tinta', class: extra, ...datos } = Astro.props;
+const tonos = {
+  tinta: 'bg-tinta text-papel border-tinta hover:bg-acento hover:border-acento hover:text-sobre-acento',
+  borde: 'bg-papel text-tinta border-tinta hover:bg-papel-2',
+  acento: 'bg-acento text-sobre-acento border-acento hover:bg-papel hover:text-tinta hover:border-papel',
+};
+const Etiqueta = href ? 'a' : 'button';
+---
+<Etiqueta href={href} type={href ? undefined : 'submit'} {...datos} class:list={['dato inline-flex min-h-12 cursor-pointer items-center justify-center border px-5 py-3 text-center font-medium', tonos[tono], extra]}><slot /></Etiqueta>
